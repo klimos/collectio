@@ -1,5 +1,7 @@
+### Personal helper files ###
 HELP.md
 .collectio.pid
+restart.sh
 
 ### Maven build output ###
 **/target/
