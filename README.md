@@ -8,6 +8,6 @@ Simple collection management application built with Spring Boot.
 - SQLite 3.x
 
 ## Run locally
-./run.sh      - start app (background)
-./stop.sh     - stop app
-./status.sh   - check if running
+- `./run.sh`      - start app (background)
+- `./stop.sh`     - stop app
+- `./status.sh`   - check if running

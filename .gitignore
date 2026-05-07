@@ -1,4 +1,5 @@
 HELP.md
+.collectio.pid
 
 ### Maven build output ###
 **/target/
