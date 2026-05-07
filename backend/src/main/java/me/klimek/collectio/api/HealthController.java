@@ -10,5 +10,5 @@ public class HealthController {
     public String health() {
         return "Collectio is running";
     }
-}
 
+}

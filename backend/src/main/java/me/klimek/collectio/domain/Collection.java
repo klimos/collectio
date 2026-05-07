@@ -13,7 +13,7 @@ public class Collection {
     @Column(nullable = false)
     private String name;
 
-    // Constructors
+
     public Collection() {
     }
 
@@ -21,7 +21,7 @@ public class Collection {
         this.name = name;
     }
 
-    // Getters & Setters
+
     public Long getId() {
         return id;
     }
@@ -33,4 +33,5 @@ public class Collection {
     public void setName(String name) {
         this.name = name;
     }
+
 }

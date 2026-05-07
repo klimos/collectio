@@ -20,6 +20,7 @@ public class Item {
     @JoinColumn(name = "collection_id")
     private Collection collection;
 
+
     public Item() {
     }
 
@@ -29,6 +30,7 @@ public class Item {
         this.collection = collection;
     }
 
+
     public Long getId() {
         return id;
     }
@@ -37,23 +39,24 @@ public class Item {
         return name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public Collection getCollection() {
-        return collection;
-    }
-
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public void setDescription(String description) {
         this.description = description;
     }
 
+    public Collection getCollection() {
+        return collection;
+    }
+
     public void setCollection(Collection collection) {
         this.collection = collection;
     }
+
 }
