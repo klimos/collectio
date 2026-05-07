@@ -1,4 +1,4 @@
-package me.klimek.collectio.api;
+package me.klimek.collectio.api.controller;
 
 import me.klimek.collectio.api.dto.ItemCreateRequest;
 import me.klimek.collectio.domain.Collection;
@@ -48,6 +48,16 @@ public class ItemController {
         }
 
         return itemRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Item getItemById(@PathVariable Long id) {
+        return itemRepository.findById(id)
+                .orElseThrow(() ->
+                        new org.springframework.web.server.ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND,
+                                "Item not found with id: " + id
+                        ));
     }
 
 }

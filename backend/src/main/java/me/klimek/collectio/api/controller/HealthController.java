@@ -1,4 +1,4 @@
-package me.klimek.collectio.api;
+package me.klimek.collectio.api.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

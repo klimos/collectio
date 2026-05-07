@@ -1,4 +1,4 @@
-package me.klimek.collectio.api;
+package me.klimek.collectio.api.controller;
 
 import me.klimek.collectio.domain.Collection;
 import me.klimek.collectio.repository.CollectionRepository;
