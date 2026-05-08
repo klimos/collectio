@@ -11,7 +11,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/items")
+@RequestMapping("/api/items")
 public class ItemController {
 
     private final ItemRepository itemRepository;
@@ -25,22 +25,7 @@ public class ItemController {
     }
 
 
-    @PostMapping
-    public Item create(@RequestBody ItemCreateRequest request) {
-
-        Collection collection = collectionRepository.findById(request.collectionId())
-                .orElseThrow(() -> new RuntimeException("Collection not found"));
-
-        Item item = new Item(
-                request.name(),
-                request.description(),
-                collection
-        );
-
-        return itemRepository.save(item);
-    }
-
-    @GetMapping
+     @GetMapping
     public List<Item> getItems(@RequestParam(required = false) Long collectionId) {
 
         if (collectionId != null) {
@@ -58,6 +43,21 @@ public class ItemController {
                                 org.springframework.http.HttpStatus.NOT_FOUND,
                                 "Item not found with id: " + id
                         ));
+    }
+
+   @PostMapping
+    public Item create(@RequestBody ItemCreateRequest request) {
+
+        Collection collection = collectionRepository.findById(request.collectionId())
+                .orElseThrow(() -> new RuntimeException("Collection not found"));
+
+        Item item = new Item(
+                request.name(),
+                request.description(),
+                collection
+        );
+
+        return itemRepository.save(item);
     }
 
 }
