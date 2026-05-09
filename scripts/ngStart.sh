@@ -18,7 +18,7 @@ cd "$FRONTEND_DIR"
 
 echo "Starting Angular frontend..."
 
-nohup ng serve > "$NG_LOG_FILE" 2>&1 &
+nohup ng serve --proxy-config proxy.conf.json > "$NG_LOG_FILE" 2>&1 &
 
 
 # --- Startup check loop ---

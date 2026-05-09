@@ -1,0 +1,9 @@
+<h1>{{ collectionName() }}</h1>
+
+<ul>
+  @for (item of items(); track item.id) {
+    <li>
+      {{ item.name }}
+    </li>
+  }
+</ul>
