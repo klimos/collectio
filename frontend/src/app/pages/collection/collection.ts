@@ -1,18 +1,18 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
-import { ItemService } from '../../services/item';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CollectionService } from '../../services/collection';
+import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
 
 @Component({
-  selector: 'app-items',
+  selector: 'app-collection',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './items.html',
-  styleUrl: './items.scss',
+  imports: [CommonModule, RouterModule],
+  templateUrl: './collection.html',
+  styleUrl: './collection.scss',
 })
-export class Items implements OnInit {
+export class CollectionPage implements OnInit {
 
   items = signal<Item[]>([]);
   collectionName = signal<string>('');

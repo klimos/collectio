@@ -1,0 +1,11 @@
+<h1>Welcome to Collectio!</h1>
+
+<ul>
+  @for (collection of collections(); track collection.id) {
+    <li>
+      <a [routerLink]="['/collection', collection.id]">
+        {{ collection.name }}
+      </a>
+    </li>
+  }
+</ul>

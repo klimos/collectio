@@ -1,0 +1,15 @@
+@if (item(); as itemData) {
+  <h1>{{ itemData.name }}</h1>
+
+  @if (itemData.description) {
+    <p>
+      {{ itemData.description }}
+    </p>
+  }
+  
+  <p>
+    <a [routerLink]="['/collection', itemData.collection.id]">
+      {{ itemData.collection.name }}
+    </a>
+  </p>
+}

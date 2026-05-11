@@ -1,0 +1,17 @@
+<h1>{{ collectionName() }}</h1>
+
+<ul>
+  @for (item of items(); track item.id) {
+    <li>
+      <a [routerLink]="['/item', item.id]">
+        {{ item.name }}
+      </a>
+    </li>
+  }
+</ul>
+
+<p>
+  <a routerLink="/collections">
+    Back to collections
+  </a>
+</p>
