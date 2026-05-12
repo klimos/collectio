@@ -1,17 +1,17 @@
 <h1>{{ collectionName() }}</h1>
 
-<ul>
+<ul class="item-list">
   @for (item of items(); track item.id) {
     <li>
-      <a [routerLink]="['/item', item.id]">
+      <a class="forward-link" [routerLink]="['/item', item.id]">
         {{ item.name }}
       </a>
     </li>
   }
 </ul>
 
-<p>
-  <a routerLink="/collections">
-    Back to collections
+<p class="back-nav">
+  <a class="back-link" routerLink="/collections">
+    ← Back to collections
   </a>
 </p>

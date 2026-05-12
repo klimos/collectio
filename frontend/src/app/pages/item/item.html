@@ -7,9 +7,11 @@
     </p>
   }
   
-  <p>
-    <a [routerLink]="['/collection', itemData.collection.id]">
-      {{ itemData.collection.name }}
+<p class="back-nav">
+    <a
+      class="back-link"
+      [routerLink]="['/collection', itemData.collection.id]">
+      ← Back to collection
     </a>
   </p>
 }
