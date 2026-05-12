@@ -1,4 +1,12 @@
-<h1>Collections</h1>
+<div class="page-header">
+  <h1>Collections</h1>
+
+  <p>
+    <a class="button-link" routerLink="/collections/new">
+      New Collection
+    </a>
+  </p>
+</div>
 
 <ul class="collection-list">
   @for (collection of collections(); track collection.id) {

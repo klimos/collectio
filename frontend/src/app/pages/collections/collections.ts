@@ -21,6 +21,10 @@ export class CollectionsPage implements OnInit {
 
   ngOnInit(): void {
     this.collectionService.getCollections().subscribe(data => {
+      data.sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+
       this.collections.set(data);
     });
   }

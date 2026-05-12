@@ -15,6 +15,7 @@ import { Item } from '../../models/item';
 export class CollectionPage implements OnInit {
 
   items = signal<Item[]>([]);
+  collectionId = signal<number>(0);
   collectionName = signal<string>('');
 
   constructor(
@@ -27,6 +28,8 @@ export class CollectionPage implements OnInit {
     const collectionId = Number(
       this.route.snapshot.paramMap.get('collectionId')
     );
+
+    this.collectionId.set(collectionId);
 
     // Load items
     this.itemService.getItems(collectionId).subscribe(data => {

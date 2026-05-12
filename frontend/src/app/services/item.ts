@@ -20,4 +20,11 @@ export class ItemService {
     return this.http.get<Item>(`/api/items/${id}`);
   }
 
+  createItem(item: any): Observable<Item> {
+    return this.http.post<Item>(
+      '/api/items',
+      item
+    );
+  }
+
 }

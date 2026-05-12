@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
-import { CollectionPage } from './pages/collection/collection';
 import { CollectionsPage } from './pages/collections/collections';
+import { CollectionPage } from './pages/collection/collection';
+import { NewCollectionPage } from './pages/new-collection/new-collection';
 import { ItemPage } from './pages/item/item';
+import { NewItemPage } from './pages/new-item/new-item';
 
 export const routes: Routes = [
   {
@@ -20,5 +22,13 @@ export const routes: Routes = [
   {
     path: 'item/:id',
     component: ItemPage,
+  },
+  {
+    path: 'collections/new',
+    component: NewCollectionPage,
+  },
+  {
+    path: 'collection/:id/new-item',
+    component: NewItemPage,
   },
 ];

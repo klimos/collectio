@@ -14,4 +14,11 @@ export class CollectionService {
     return this.http.get<Collection[]>('/api/collections');
   }
 
+  createCollection(collection: Collection): Observable<Collection> {
+    return this.http.post<Collection>(
+      '/api/collections',
+      collection
+    );
+  }
+
 }

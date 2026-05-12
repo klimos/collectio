@@ -1,0 +1,24 @@
+<h1>New Collection</h1>
+
+<div class="form-group">
+  <label for="name">Name</label>
+
+  <input
+    id="name"
+    type="text"
+    [(ngModel)]="name"
+    placeholder="Collection name"
+  />
+</div>
+
+<p>
+  <button (click)="createCollection()">
+    Create Collection
+  </button>
+</p>
+
+<p class="back-nav">
+  <a class="back-link" routerLink="/collections">
+    ← Back to collections
+  </a>
+</p>
