@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
 
@@ -17,6 +17,7 @@ export class ItemPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private itemService: ItemService
   ) {}
 
@@ -29,6 +30,30 @@ export class ItemPage implements OnInit {
       this.item.set(data);
     });
 
+  }
+
+  deleteItem(): void {
+    const itemData = this.item();
+
+    if (!itemData) {
+      return;
+    }
+
+    const confirmed = confirm(
+      'Delete this item?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.itemService.deleteItem(itemData.id)
+      .subscribe(() => {
+        this.router.navigate([
+          '/collection',
+          itemData.collection.id
+        ]);
+      });
   }
 
 }

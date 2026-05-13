@@ -4,6 +4,7 @@ import { CollectionPage } from './pages/collection/collection';
 import { NewCollectionPage } from './pages/new-collection/new-collection';
 import { ItemPage } from './pages/item/item';
 import { NewItemPage } from './pages/new-item/new-item';
+import { EditItemPage } from './pages/edit-item/edit-item';
 
 export const routes: Routes = [
   {
@@ -30,5 +31,9 @@ export const routes: Routes = [
   {
     path: 'collection/:id/new-item',
     component: NewItemPage,
+  },
+  {
+    path: 'item/:id/edit',
+    component: EditItemPage,
   },
 ];

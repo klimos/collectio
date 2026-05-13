@@ -1,21 +1,48 @@
 <div class="page-header">
   <h1>{{ collectionName() }}</h1>
 
-  <p>
+  <div class="page-actions">
+    <button
+      class="secondary-button"
+      (click)="toggleEditMode()">
+      @if (editMode()) {
+        Done
+      } @else {
+        Edit
+      }
+    </button>
+
     <a
       class="button-link"
       [routerLink]="['/collection', collectionId(), 'new-item']">
       New Item
     </a>
-  </p>
+  </div>
 </div>
 
 <ul class="item-list">
   @for (item of items(); track item.id) {
-    <li>
-      <a class="forward-link" [routerLink]="['/item', item.id]">
+    <li class="item-row">
+      <a
+        class="forward-link"
+        [routerLink]="['/item', item.id]">
         {{ item.name }}
       </a>
+
+      @if (editMode()) {
+        <div class="item-actions">
+          <a
+            class="item-action-link"
+            [routerLink]="['/item', item.id, 'edit']">
+            Edit
+          </a>
+          <button
+            class="item-delete-button"
+            (click)="deleteItem(item.id)">
+            Delete
+          </button>
+        </div>
+      }
     </li>
   }
 </ul>

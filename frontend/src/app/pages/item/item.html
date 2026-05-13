@@ -1,13 +1,25 @@
 @if (item(); as itemData) {
-  <h1>{{ itemData.name }}</h1>
+  <div class="page-header">
+    <h1>{{ itemData.name }}</h1>
 
-  @if (itemData.description) {
-    <p>
-      {{ itemData.description }}
-    </p>
-  }
-  
-<p class="back-nav">
+    <div class="page-actions">
+      <a
+        class="secondary-button-link"
+        [routerLink]="['/item', itemData.id, 'edit']">
+        Edit
+      </a>
+
+      <button
+        class="danger-button"
+        (click)="deleteItem()">
+        Delete
+      </button>
+    </div>
+  </div>
+
+  <p>{{ itemData.description }}</p>
+
+  <p class="back-nav">
     <a
       class="back-link"
       [routerLink]="['/collection', itemData.collection.id]">

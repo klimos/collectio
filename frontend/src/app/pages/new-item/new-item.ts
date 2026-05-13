@@ -15,7 +15,6 @@ export class NewItemPage {
 
   name = signal('');
   description = signal('');
-
   collectionId: number;
 
   constructor(

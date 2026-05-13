@@ -27,4 +27,17 @@ export class ItemService {
     );
   }
 
+  updateItem(id: number, item: any): Observable<Item> {
+    return this.http.put<Item>(
+      `/api/items/${id}`,
+      item
+    );
+  }
+
+  deleteItem(id: number): Observable<void> {
+    return this.http.delete<void>(
+      `/api/items/${id}`
+    );
+  }
+
 }

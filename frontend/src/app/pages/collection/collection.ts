@@ -17,6 +17,7 @@ export class CollectionPage implements OnInit {
   items = signal<Item[]>([]);
   collectionId = signal<number>(0);
   collectionName = signal<string>('');
+  editMode = signal(false);
 
   constructor(
     private route: ActivatedRoute,
@@ -44,6 +45,27 @@ export class CollectionPage implements OnInit {
         this.collectionName.set(collection.name);
       }
     });
+  }
+
+  deleteItem(itemId: number): void {
+    const confirmed = confirm(
+      'Delete this item?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.itemService.deleteItem(itemId)
+      .subscribe(() => {
+        this.items.update(items =>
+          items.filter(i => i.id !== itemId)
+        );
+      });
+  }
+
+  toggleEditMode(): void {
+    this.editMode.update(value => !value);
   }
 
 }

@@ -60,4 +60,42 @@ public class ItemController {
         return itemRepository.save(item);
     }
 
+    @PutMapping("/{id}")
+    public Item update(
+            @PathVariable Long id,
+            @RequestBody ItemCreateRequest request
+    ) {
+
+        Item item = itemRepository.findById(id)
+                .orElseThrow(() ->
+                        new org.springframework.web.server.ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND,
+                                "Item not found with id: " + id
+                        ));
+
+        Collection collection = collectionRepository
+                .findById(request.collectionId())
+                .orElseThrow(() ->
+                        new RuntimeException("Collection not found"));
+
+        item.setName(request.name());
+        item.setDescription(request.description());
+        item.setCollection(collection);
+
+        return itemRepository.save(item);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+
+        Item item = itemRepository.findById(id)
+                .orElseThrow(() ->
+                        new org.springframework.web.server.ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND,
+                                "Item not found with id: " + id
+                        ));
+
+        itemRepository.delete(item);
+    }
+
 }
