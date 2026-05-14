@@ -21,4 +21,10 @@ export class CollectionService {
     );
   }
 
+  deleteCollection(id: number) {
+    return this.http.delete(
+      `/api/collections/${id}`
+    );
+  }
+
 }

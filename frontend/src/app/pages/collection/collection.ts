@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CollectionService } from '../../services/collection';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
@@ -21,6 +21,7 @@ export class CollectionPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private itemService: ItemService,
     private collectionService: CollectionService
   ) {}
@@ -45,6 +46,22 @@ export class CollectionPage implements OnInit {
         this.collectionName.set(collection.name);
       }
     });
+  }
+
+  deleteCollection(): void {
+    const confirmed = confirm(
+      'Delete this collection and all its items?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.collectionService
+      .deleteCollection(this.collectionId())
+      .subscribe(() => {
+        this.router.navigate(['/collections']);
+      });
   }
 
   deleteItem(itemId: number): void {

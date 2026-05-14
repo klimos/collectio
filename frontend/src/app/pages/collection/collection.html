@@ -12,6 +12,12 @@
       }
     </button>
 
+    <button
+      class="danger-button"
+      (click)="deleteCollection()">
+      Delete Collection
+    </button>
+
     <a
       class="button-link"
       [routerLink]="['/collection', collectionId(), 'new-item']">
