@@ -1,7 +1,7 @@
 package me.klimek.collectio.api.dto;
 
 public record ItemCreateRequest(
-        String name,
-        String description,
-        Long collectionId
+    String name,
+    String description,
+    Long collectionId
 ) {}
