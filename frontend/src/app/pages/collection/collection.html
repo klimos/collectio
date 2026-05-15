@@ -2,21 +2,11 @@
   <h1>{{ collectionName() }}</h1>
 
   <div class="page-actions">
-    <button
-      class="secondary-button"
-      (click)="toggleEditMode()">
-      @if (editMode()) {
-        Done
-      } @else {
-        Edit
-      }
-    </button>
-
-    <button
-      class="danger-button"
-      (click)="deleteCollection()">
-      Delete Collection
-    </button>
+    <a
+      class="secondary-button-link"
+      [routerLink]="['/collection',collectionId(),'edit']">
+      Edit
+    </a>
 
     <a
       class="button-link"
@@ -34,22 +24,7 @@
         [routerLink]="['/item', item.id]">
         {{ item.name }}
       </a>
-
-      @if (editMode()) {
-        <div class="item-actions">
-          <a
-            class="item-action-link"
-            [routerLink]="['/item', item.id, 'edit']">
-            Edit
-          </a>
-          <button
-            class="item-delete-button"
-            (click)="deleteItem(item.id)">
-            Delete
-          </button>
-        </div>
-      }
-    </li>
+   </li>
   }
 </ul>
 

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { CollectionsPage } from './pages/collections/collections';
 import { CollectionPage } from './pages/collection/collection';
 import { NewCollectionPage } from './pages/new-collection/new-collection';
+import { EditCollectionPage } from './pages/edit-collection/edit-collection';
 import { ItemPage } from './pages/item/item';
 import { NewItemPage } from './pages/new-item/new-item';
 import { EditItemPage } from './pages/edit-item/edit-item';
@@ -21,7 +22,7 @@ export const routes: Routes = [
     component: CollectionPage,
   },
   {
-    path: 'item/:id',
+    path: 'item/:itemId',
     component: ItemPage,
   },
   {
@@ -29,11 +30,15 @@ export const routes: Routes = [
     component: NewCollectionPage,
   },
   {
-    path: 'collection/:id/new-item',
+    path: 'collection/:collectionId/new-item',
     component: NewItemPage,
   },
   {
-    path: 'item/:id/edit',
+    path: 'collection/:collectionId/edit',
+    component: EditCollectionPage,
+  },
+  {
+    path: 'item/:itemId/edit',
     component: EditItemPage,
   },
 ];

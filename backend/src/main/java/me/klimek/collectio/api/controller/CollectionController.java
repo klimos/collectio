@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import me.klimek.collectio.api.dto.CollectionRequest;
 import me.klimek.collectio.domain.Collection;
 import me.klimek.collectio.repository.CollectionRepository;
 
@@ -36,7 +37,15 @@ public class CollectionController {
     }
 
     @PostMapping
-    public Collection create(@RequestBody Collection collection) {
+    public Collection create(@RequestBody CollectionRequest request) {
+        Collection collection = new Collection(request.name());
+        return collectionRepository.save(collection);
+    }
+
+    @PutMapping("/{id}")
+    public Collection update(@PathVariable Long id, @RequestBody CollectionRequest request) {
+        Collection collection = getCollectionById(id);
+        collection.setName(request.name());
         return collectionRepository.save(collection);
     }
 

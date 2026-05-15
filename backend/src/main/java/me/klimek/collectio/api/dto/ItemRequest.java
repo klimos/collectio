@@ -1,6 +1,6 @@
 package me.klimek.collectio.api.dto;
 
-public record ItemCreateRequest(
+public record ItemRequest(
     String name,
     String description,
     Long collectionId

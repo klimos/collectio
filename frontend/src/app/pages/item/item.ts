@@ -23,7 +23,7 @@ export class ItemPage implements OnInit {
 
   ngOnInit(): void {
     const itemId = Number(
-      this.route.snapshot.paramMap.get('id')
+      this.route.snapshot.paramMap.get('itemId')
     );
 
     this.itemService.getItem(itemId).subscribe(data => {

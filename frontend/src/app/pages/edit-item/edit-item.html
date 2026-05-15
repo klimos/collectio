@@ -6,8 +6,8 @@
   <input
     id="name"
     type="text"
-    [ngModel]="name()"
-    (ngModelChange)="name.set($event)"
+    [ngModel]="itemName()"
+    (ngModelChange)="itemName.set($event)"
   />
 </div>
 
@@ -17,8 +17,8 @@
   <input
     id="description"
     type="text"
-    [ngModel]="description()"
-    (ngModelChange)="description.set($event)"
+    [ngModel]="itemDescription()"
+    (ngModelChange)="itemDescription.set($event)"
   />
 </div>
 

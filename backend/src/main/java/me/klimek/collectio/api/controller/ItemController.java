@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import me.klimek.collectio.api.dto.ItemCreateRequest;
+import me.klimek.collectio.api.dto.ItemRequest;
 import me.klimek.collectio.domain.Collection;
 import me.klimek.collectio.domain.Item;
 import me.klimek.collectio.repository.CollectionRepository;
@@ -46,7 +46,7 @@ public class ItemController {
     }
 
     @PostMapping
-    public Item create(@RequestBody ItemCreateRequest request) {
+    public Item create(@RequestBody ItemRequest request) {
         Collection collection = collectionRepository
             .findById(request.collectionId()).orElseThrow(() ->
                 new ResponseStatusException(
@@ -60,7 +60,7 @@ public class ItemController {
     }
 
     @PutMapping("/{id}")
-    public Item update(@PathVariable Long id, @RequestBody ItemCreateRequest request) {
+    public Item update(@PathVariable Long id, @RequestBody ItemRequest request) {
         Item item = getItemById(id);
 
         Collection collection = collectionRepository

@@ -11,18 +11,25 @@ export class CollectionService {
   constructor(private http: HttpClient) {}
 
   getCollections(): Observable<Collection[]> {
-    return this.http.get<Collection[]>('/api/collections');
+    return this.http.get<Collection[]>(`/api/collections`);
   }
 
-  createCollection(collection: Collection): Observable<Collection> {
+  createCollection(collection: any): Observable<Collection> {
     return this.http.post<Collection>(
-      '/api/collections',
+      `/api/collections`,
       collection
     );
   }
 
-  deleteCollection(id: number) {
-    return this.http.delete(
+  updateCollection(id: number, collection: any): Observable<Collection> {
+    return this.http.put<Collection>(
+      `/api/collections/${id}`,
+      collection
+    );
+  }
+
+  deleteCollection(id: number): Observable<void> {
+    return this.http.delete<void>(
       `/api/collections/${id}`
     );
   }

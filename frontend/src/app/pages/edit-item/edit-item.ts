@@ -13,10 +13,10 @@ import { ItemService } from '../../services/item';
 })
 export class EditItemPage implements OnInit {
 
-  itemId = signal<number>(0);
   collectionId = signal<number>(0);
-  name = signal('');
-  description = signal('');
+  itemId = signal<number>(0);
+  itemName = signal('');
+  itemDescription = signal('');
 
   constructor(
     private route: ActivatedRoute,
@@ -26,14 +26,14 @@ export class EditItemPage implements OnInit {
 
   ngOnInit(): void {
     const itemId = Number(
-      this.route.snapshot.paramMap.get('id')
+      this.route.snapshot.paramMap.get('itemId')
     );
 
     this.itemId.set(itemId);
 
     this.itemService.getItem(itemId).subscribe(item => {
-      this.name.set(item.name);
-      this.description.set(
+      this.itemName.set(item.name);
+      this.itemDescription.set(
         item.description ?? ''
       );
 
@@ -46,8 +46,8 @@ export class EditItemPage implements OnInit {
   updateItem(): void {
     this.itemService.updateItem(
       this.itemId(),{
-        name: this.name().trim(),
-        description: this.description().trim(),
+        name: this.itemName().trim(),
+        description: this.itemDescription().trim(),
         collectionId: this.collectionId(),
       }
     ).subscribe(() => {

@@ -23,7 +23,7 @@ export class NewItemPage {
     private itemService: ItemService
   ) {
     this.collectionId = Number(
-      this.route.snapshot.paramMap.get('id')
+      this.route.snapshot.paramMap.get('collectionId')
     );
   }
 

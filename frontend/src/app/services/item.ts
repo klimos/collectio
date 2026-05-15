@@ -22,7 +22,7 @@ export class ItemService {
 
   createItem(item: any): Observable<Item> {
     return this.http.post<Item>(
-      '/api/items',
+      `/api/items`,
       item
     );
   }
