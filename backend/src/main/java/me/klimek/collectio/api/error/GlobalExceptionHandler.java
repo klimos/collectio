@@ -15,31 +15,31 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResponseStatusException.class)
     public ApiErrorResponse handleResponseStatusException(
-        ResponseStatusException ex,
-        HttpServletRequest request
+            ResponseStatusException ex,
+            HttpServletRequest request
     ) {
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
 
         return new ApiErrorResponse(
-            LocalDateTime.now(),
-            status.value(),
-            status.getReasonPhrase(),
-            ex.getReason(),
-            request.getRequestURI()
+                LocalDateTime.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                ex.getReason(),
+                request.getRequestURI()
         );
     }
 
     @ExceptionHandler(Exception.class)
     public ApiErrorResponse handleGenericException(
-        Exception ex,
-        HttpServletRequest request
+            Exception ex,
+            HttpServletRequest request
     ) {
         return new ApiErrorResponse(
-            LocalDateTime.now(),
-            HttpStatus.INTERNAL_SERVER_ERROR.value(),
-            "Internal Server Error",
-            ex.getMessage(),
-            request.getRequestURI()
+                LocalDateTime.now(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "Internal Server Error",
+                ex.getMessage(),
+                request.getRequestURI()
         );
     }
 

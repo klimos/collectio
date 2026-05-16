@@ -20,8 +20,7 @@ public class ItemController {
     private final CollectionRepository collectionRepository;
 
 
-    public ItemController(ItemRepository itemRepository,
-                          CollectionRepository collectionRepository) {
+    public ItemController(ItemRepository itemRepository, CollectionRepository collectionRepository) {
         this.itemRepository = itemRepository;
         this.collectionRepository = collectionRepository;
     }
@@ -39,20 +38,19 @@ public class ItemController {
     @GetMapping("/{id}")
     public Item getItemById(@PathVariable Long id) {
         return itemRepository.findById(id).orElseThrow(() ->
-            new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Item not found with id: " + id
-            ));
+                new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Item not found with id: " + id
+                ));
     }
 
     @PostMapping
     public Item create(@RequestBody ItemRequest request) {
-        Collection collection = collectionRepository
-            .findById(request.collectionId()).orElseThrow(() ->
+        Collection collection = collectionRepository.findById(request.collectionId()).orElseThrow(() ->
                 new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Collection not found with id: " + request.collectionId()
-        ));
+                        HttpStatus.NOT_FOUND,
+                        "Collection not found with id: " + request.collectionId()
+                ));
 
         Item item = new Item(request.name(), request.description(), collection);
 
@@ -63,12 +61,11 @@ public class ItemController {
     public Item update(@PathVariable Long id, @RequestBody ItemRequest request) {
         Item item = getItemById(id);
 
-        Collection collection = collectionRepository
-            .findById(request.collectionId()).orElseThrow(() ->
+        Collection collection = collectionRepository.findById(request.collectionId()).orElseThrow(() ->
                 new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Collection not found with id: " + request.collectionId()
-        ));
+                        HttpStatus.NOT_FOUND,
+                        "Collection not found with id: " + request.collectionId()
+                ));
 
         item.setName(request.name());
         item.setDescription(request.description());

@@ -30,10 +30,10 @@ public class CollectionController {
     @GetMapping("/{id}")
     public Collection getCollectionById(@PathVariable Long id) {
         return collectionRepository.findById(id).orElseThrow(() ->
-            new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Collection not found with id: " + id
-            ));
+                new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Collection not found with id: " + id
+                ));
     }
 
     @PostMapping
