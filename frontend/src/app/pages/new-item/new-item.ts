@@ -22,27 +22,21 @@ export class NewItemPage {
     private router: Router,
     private itemService: ItemService
   ) {
-    this.collectionId = Number(
-      this.route.snapshot.paramMap.get('collectionId')
-    );
+    this.collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
   }
 
   createItem(): void {
     const trimmedName = this.name().trim();
+    if (!trimmedName) return;
 
-    if (!trimmedName) {
-      return;
-    }
-
-    this.itemService.createItem({
+    const payload = {
       name: trimmedName,
       description: this.description().trim(),
       collectionId: this.collectionId,
-    }).subscribe(() => {
-      this.router.navigate([
-        '/collection',
-        this.collectionId
-      ]);
+    };
+
+    this.itemService.createItem(payload).subscribe(() => {
+      this.router.navigate(['/collection', this.collectionId]);
     });
   }
 

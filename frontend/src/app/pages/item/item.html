@@ -3,15 +3,11 @@
     <h1>{{ itemData.name }}</h1>
 
     <div class="page-actions">
-      <a
-        class="secondary-button-link"
-        [routerLink]="['/item', itemData.id, 'edit']">
+      <a class="secondary-button-link" [routerLink]="['/item', itemData.id, 'edit']">
         Edit
       </a>
 
-      <button
-        class="danger-button"
-        (click)="deleteItem()">
+      <button class="danger-button" (click)="deleteItem()">
         Delete
       </button>
     </div>
@@ -20,9 +16,7 @@
   <p>{{ itemData.description }}</p>
 
   <p class="back-nav">
-    <a
-      class="back-link"
-      [routerLink]="['/collection', itemData.collection.id]">
+    <a class="back-link" [routerLink]="['/collection', itemData.collection.id]">
       ← Back to collection
     </a>
   </p>

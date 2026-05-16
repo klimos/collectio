@@ -27,10 +27,7 @@ export class EditCollectionPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const collectionId = Number(
-      this.route.snapshot.paramMap.get('collectionId')
-    );
-
+    const collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
     this.collectionId.set(collectionId);
 
     // Load items
@@ -41,7 +38,6 @@ export class EditCollectionPage implements OnInit {
     // Load collection metadata
     this.collectionService.getCollections().subscribe(cols => {
       const collection = cols.find(c => c.id === collectionId);
-
       if (collection) {
         this.collectionName.set(collection.name);
       }
@@ -49,15 +45,12 @@ export class EditCollectionPage implements OnInit {
   }
 
   updateCollection(): void {
-    this.collectionService.updateCollection(
-        this.collectionId(),{
-        name: this.collectionName().trim(),
-      }
-    ).subscribe(() => {
-      this.router.navigate([
-        '/collection',
-        this.collectionId()
-      ]);
+    const payload = {
+      name: this.collectionName().trim()
+    };
+
+    this.collectionService.updateCollection(this.collectionId(), payload).subscribe(() => {
+      this.router.navigate(['/collection', this.collectionId()]);
     });
   }
 
@@ -66,37 +59,23 @@ export class EditCollectionPage implements OnInit {
   }
 
   deleteCollection(): void {
-    const confirmed = confirm(
-      'Delete this collection and all its items?'
-    );
+    const confirmed = confirm('Delete this collection and all its items?');
+    if (!confirmed) return;
 
-    if (!confirmed) {
-      return;
-    }
-
-    this.collectionService.deleteCollection(this.collectionId())
-      .subscribe(() => {
-        this.router.navigate([
-          '/collections'
-        ]);
-      });
+    this.collectionService.deleteCollection(this.collectionId()).subscribe(() => {
+      this.router.navigate(['/collections']);
+    });
   }
 
   deleteItem(itemId: number): void {
-    const confirmed = confirm(
-      'Delete this item?'
-    );
+    const confirmed = confirm('Delete this item?');
+    if (!confirmed) return;
 
-    if (!confirmed) {
-      return;
-    }
-
-    this.itemService.deleteItem(itemId)
-      .subscribe(() => {
-        this.items.update(items =>
-          items.filter(i => i.id !== itemId)
-        );
-      });
+    this.itemService.deleteItem(itemId).subscribe(() => {
+      this.items.update(items =>
+        items.filter(i => i.id !== itemId)
+      );
+    });
   }
 
 }

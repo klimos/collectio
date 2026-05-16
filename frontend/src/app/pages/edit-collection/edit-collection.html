@@ -2,9 +2,7 @@
   <h1>Edit Collection</h1>
 
   <div class="page-actions">
-    <button
-      class="danger-button"
-      (click)="deleteCollection()">
+    <button class="danger-button" (click)="deleteCollection()">
       Delete Collection
     </button>
   </div>
@@ -24,22 +22,16 @@
 <ul class="item-list">
   @for (item of items(); track item.id) {
     <li class="item-row">
-      <a
-        class="forward-link"
-        [routerLink]="['/item', item.id]">
+      <a class="forward-link" [routerLink]="['/item', item.id]">
         {{ item.name }}
       </a>
 
       <div class="item-actions">
-        <a
-          class="item-action-link"
-          [routerLink]="['/item', item.id,'edit']">
+        <a class="item-action-link" [routerLink]="['/item', item.id,'edit']">
           Edit
         </a>
 
-        <button
-          class="item-delete-button"
-          (click)="deleteItem(item.id)">
+        <button class="item-delete-button" (click)="deleteItem(item.id)">
           Delete
         </button>
       </div>
@@ -48,14 +40,11 @@
 </ul>
 
 <div class="form-actions">
-    <button
-      (click)="updateCollection()">
+    <button (click)="updateCollection()">
       Save Changes
     </button>
 
-    <button
-      class="danger-secondary-button"
-      (click)="cancelChanges()">
+    <button class="danger-secondary-button" (click)="cancelChanges()">
       Cancel Changes
     </button>
 </div>

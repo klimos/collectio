@@ -25,36 +25,25 @@ export class EditItemPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const itemId = Number(
-      this.route.snapshot.paramMap.get('itemId')
-    );
-
+    const itemId = Number(this.route.snapshot.paramMap.get('itemId'));
     this.itemId.set(itemId);
 
     this.itemService.getItem(itemId).subscribe(item => {
       this.itemName.set(item.name);
-      this.itemDescription.set(
-        item.description ?? ''
-      );
-
-      this.collectionId.set(
-        item.collection.id
-      );
+      this.itemDescription.set(item.description ?? '');
+      this.collectionId.set(item.collection.id);
     });
   }
 
   updateItem(): void {
-    this.itemService.updateItem(
-      this.itemId(),{
-        name: this.itemName().trim(),
-        description: this.itemDescription().trim(),
-        collectionId: this.collectionId(),
-      }
-    ).subscribe(() => {
-      this.router.navigate([
-        '/collection',
-        this.collectionId(),
-      ]);
+    const payload = {
+      name: this.itemName().trim(),
+      description: this.itemDescription().trim(),
+      collectionId: this.collectionId(),
+    };
+    
+    this.itemService.updateItem(this.itemId(), payload).subscribe(() => {
+      this.router.navigate(['/collection', this.collectionId()]);
     });
   }
 

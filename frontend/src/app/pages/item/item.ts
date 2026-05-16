@@ -22,38 +22,23 @@ export class ItemPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const itemId = Number(
-      this.route.snapshot.paramMap.get('itemId')
-    );
+    const itemId = Number(this.route.snapshot.paramMap.get('itemId'));
 
     this.itemService.getItem(itemId).subscribe(data => {
       this.item.set(data);
     });
-
   }
 
   deleteItem(): void {
     const itemData = this.item();
+    if (!itemData) return;
 
-    if (!itemData) {
-      return;
-    }
+    const confirmed = confirm('Delete this item?');
+    if (!confirmed) return;
 
-    const confirmed = confirm(
-      'Delete this item?'
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
-    this.itemService.deleteItem(itemData.id)
-      .subscribe(() => {
-        this.router.navigate([
-          '/collection',
-          itemData.collection.id
-        ]);
-      });
+    this.itemService.deleteItem(itemData.id).subscribe(() => {
+      this.router.navigate(['/collection', itemData.collection.id]);
+    });
   }
 
 }

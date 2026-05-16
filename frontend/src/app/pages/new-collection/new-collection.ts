@@ -22,14 +22,13 @@ export class NewCollectionPage {
 
   createCollection(): void {
     const trimmedName = this.name().trim();
+    if (!trimmedName) return;
 
-    if (!trimmedName) {
-      return;
-    }
+    const payload = {
+      name: trimmedName
+    };
 
-    this.collectionService.createCollection({
-      name: trimmedName,
-    } as any).subscribe(() => {
+    this.collectionService.createCollection(payload).subscribe(() => {
       this.router.navigate(['/collections']);
     });
   }

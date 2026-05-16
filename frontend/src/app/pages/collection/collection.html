@@ -2,15 +2,11 @@
   <h1>{{ collectionName() }}</h1>
 
   <div class="page-actions">
-    <a
-      class="secondary-button-link"
-      [routerLink]="['/collection',collectionId(),'edit']">
+    <a class="secondary-button-link" [routerLink]="['/collection', collectionId(), 'edit']">
       Edit
     </a>
 
-    <a
-      class="button-link"
-      [routerLink]="['/collection', collectionId(), 'new-item']">
+    <a class="button-link" [routerLink]="['/collection', collectionId(), 'new-item']">
       New Item
     </a>
   </div>
@@ -19,9 +15,7 @@
 <ul class="item-list">
   @for (item of items(); track item.id) {
     <li class="item-row">
-      <a
-        class="forward-link"
-        [routerLink]="['/item', item.id]">
+      <a class="forward-link" [routerLink]="['/item', item.id]">
         {{ item.name }}
       </a>
    </li>

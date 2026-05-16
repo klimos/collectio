@@ -27,17 +27,13 @@
     Save Changes
   </button>
 
-  <button
-    class="danger-secondary-button"
-    (click)="cancelChanges()">
+  <button class="danger-secondary-button" (click)="cancelChanges()">
     Cancel Changes
   </button>
 </div>
 
 <p class="back-nav">
-  <a
-    class="back-link"
-    [routerLink]="['/collection', collectionId()]">
+  <a class="back-link" [routerLink]="['/collection', collectionId()]">
     ← Back to collection
   </a>
 </p>

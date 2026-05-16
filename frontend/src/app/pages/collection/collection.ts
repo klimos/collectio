@@ -25,10 +25,7 @@ export class CollectionPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const collectionId = Number(
-      this.route.snapshot.paramMap.get('collectionId')
-    );
-
+    const collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
     this.collectionId.set(collectionId);
 
     // Load items
@@ -39,7 +36,6 @@ export class CollectionPage implements OnInit {
     // Load collection metadata
     this.collectionService.getCollections().subscribe(cols => {
       const collection = cols.find(c => c.id === collectionId);
-
       if (collection) {
         this.collectionName.set(collection.name);
       }
