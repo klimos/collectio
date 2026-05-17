@@ -15,7 +15,7 @@ export class ItemService {
       return this.http.get<Item[]>(`/api/items?collectionId=${collectionId}`);
   }
 
-  getItem(id: number): Observable<Item> {
+  getItemById(id: number): Observable<Item> {
     return this.http.get<Item>(`/api/items/${id}`);
   }
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CollectionService } from '../../services/collection';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
@@ -20,6 +20,7 @@ export class CollectionPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private itemService: ItemService,
     private collectionService: CollectionService
   ) {}
@@ -28,18 +29,22 @@ export class CollectionPage implements OnInit {
     const collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
     this.collectionId.set(collectionId);
 
-    // Load items
-    this.itemService.getItems(collectionId).subscribe(data => {
-      this.items.set(data);
-    });
+    this.collectionService.getCollectionById(collectionId).subscribe({
+      next: collectionData => {
+        // Load collection metadata
+        this.collectionName.set(collectionData.name);
 
-    // Load collection metadata
-    this.collectionService.getCollections().subscribe(cols => {
-      const collection = cols.find(c => c.id === collectionId);
-      if (collection) {
-        this.collectionName.set(collection.name);
+        // Load items only if collection exists
+        this.itemService.getItems(collectionId).subscribe(itemData => {
+          this.items.set(itemData);
+        });
+      },
+
+      error: () => {
+        // Collection not found
+        this.router.navigate(['/not-found']);
       }
     });
   }
-
+  
 }

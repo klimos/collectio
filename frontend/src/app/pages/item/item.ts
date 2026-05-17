@@ -24,8 +24,16 @@ export class ItemPage implements OnInit {
   ngOnInit(): void {
     const itemId = Number(this.route.snapshot.paramMap.get('itemId'));
 
-    this.itemService.getItem(itemId).subscribe(data => {
-      this.item.set(data);
+    this.itemService.getItemById(itemId).subscribe({
+      next: itemData => {
+        // Load item metadata
+        this.item.set(itemData);
+      },
+
+      error: () => {
+        // Item not found
+        this.router.navigate(['/not-found']);
+      }
     });
   }
 

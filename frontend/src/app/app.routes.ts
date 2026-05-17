@@ -6,6 +6,7 @@ import { EditCollectionPage } from './pages/edit-collection/edit-collection';
 import { ItemPage } from './pages/item/item';
 import { NewItemPage } from './pages/new-item/new-item';
 import { EditItemPage } from './pages/edit-item/edit-item';
+import { NotFoundPage } from './pages/not-found/not-found';
 
 export const routes: Routes = [
   {
@@ -40,5 +41,13 @@ export const routes: Routes = [
   {
     path: 'item/:itemId/edit',
     component: EditItemPage,
+  },
+  {
+    path: 'not-found',
+    component: NotFoundPage,
+  },
+  {
+    path: '**',
+    component: NotFoundPage,
   },
 ];

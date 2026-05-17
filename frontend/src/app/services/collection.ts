@@ -15,6 +15,10 @@ export class CollectionService {
     return this.http.get<Collection[]>(`/api/collections`);
   }
 
+  getCollectionById(id: number): Observable<Collection> {
+    return this.http.get<Collection>(`/api/collections/${id}`);
+}
+
   createCollection(collection: CollectionRequest): Observable<Collection> {
     return this.http.post<Collection>(`/api/collections`, collection);
   }

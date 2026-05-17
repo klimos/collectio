@@ -30,16 +30,21 @@ export class EditCollectionPage implements OnInit {
     const collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
     this.collectionId.set(collectionId);
 
-    // Load items
-    this.itemService.getItems(collectionId).subscribe(data => {
-      this.items.set(data);
-    });
+    this.collectionService.getCollectionById(collectionId).subscribe({
+      next: collectionData => {
+        // Load collection metadata
+        this.collectionName.set(collectionData.name);
 
-    // Load collection metadata
-    this.collectionService.getCollections().subscribe(cols => {
-      const collection = cols.find(c => c.id === collectionId);
-      if (collection) {
-        this.collectionName.set(collection.name);
+        // Load items only if collection exists
+        this.itemService.getItems(collectionId).subscribe(itemData => {
+          this.items.set(itemData);
+        });
+
+      },
+
+      error: () => {
+        // Collection not found
+        this.router.navigate(['/not-found' ]);
       }
     });
   }

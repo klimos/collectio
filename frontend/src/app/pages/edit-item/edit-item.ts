@@ -28,10 +28,18 @@ export class EditItemPage implements OnInit {
     const itemId = Number(this.route.snapshot.paramMap.get('itemId'));
     this.itemId.set(itemId);
 
-    this.itemService.getItem(itemId).subscribe(item => {
-      this.itemName.set(item.name);
-      this.itemDescription.set(item.description ?? '');
-      this.collectionId.set(item.collection.id);
+    this.itemService.getItemById(itemId).subscribe({
+      next: itemData => {
+        // Load item metadata
+        this.itemName.set(itemData.name);
+        this.itemDescription.set(itemData.description ?? '');
+        this.collectionId.set(itemData.collection.id);
+      },
+
+      error: () => {
+        // Item not found
+        this.router.navigate(['/not-found']);
+      }
     });
   }
 
