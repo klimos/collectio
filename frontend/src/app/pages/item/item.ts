@@ -13,6 +13,11 @@ import { Item } from '../../models/item';
 })
 export class ItemPage implements OnInit {
 
+  pageLoading = signal(true);
+  pageError = signal(false);
+  deleting = signal(false);
+  deleteError = signal(false);
+
   item = signal<Item | null>(null);
 
   constructor(
@@ -28,11 +33,20 @@ export class ItemPage implements OnInit {
       next: itemData => {
         // Load item metadata
         this.item.set(itemData);
+        this.pageLoading.set(false);
       },
 
-      error: () => {
-        // Item not found
-        this.router.navigate(['/not-found']);
+      error: error => {
+        this.pageLoading.set(false);
+
+        // Item not found - error 404
+        if (error.status === 404) {
+          this.router.navigate(['/not-found']);
+          return;
+        }
+
+        // Handle other errors
+        this.pageError.set(true);
       }
     });
   }
@@ -44,8 +58,16 @@ export class ItemPage implements OnInit {
     const confirmed = confirm('Delete this item?');
     if (!confirmed) return;
 
-    this.itemService.deleteItem(itemData.id).subscribe(() => {
-      this.router.navigate(['/collection', itemData.collection.id]);
+    this.deleting.set(true);
+    this.itemService.deleteItem(itemData.id).subscribe({
+      next: () => {
+        this.router.navigate(['/collection', itemData.collection.id]);
+      },
+
+      error: () => {
+        this.deleteError.set(true);
+        this.deleting.set(false);
+      }
     });
   }
 

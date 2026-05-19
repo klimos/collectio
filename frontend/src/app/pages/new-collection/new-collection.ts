@@ -13,6 +13,9 @@ import { CollectionService } from '../../services/collection';
 })
 export class NewCollectionPage {
 
+  saving = signal(false);
+  saveError = signal(false);
+
   name = signal('');
 
   constructor(
@@ -28,8 +31,16 @@ export class NewCollectionPage {
       name: trimmedName
     };
 
-    this.collectionService.createCollection(payload).subscribe(() => {
-      this.router.navigate(['/collections']);
+    this.saving.set(true);
+    this.collectionService.createCollection(payload).subscribe({
+      next: () => {
+        this.router.navigate(['/collections']);
+      },
+
+      error: () => {
+        this.saveError.set(true);
+        this.saving.set(false);
+      }
     });
   }
 

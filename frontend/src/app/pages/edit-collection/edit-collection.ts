@@ -15,6 +15,15 @@ import { Item } from '../../models/item';
 })
 export class EditCollectionPage implements OnInit {
 
+  pageLoading = signal(true);
+  pageError = signal(false);
+  saving = signal(false);
+  saveError = signal(false);
+  deletingCollection = signal(false);
+  deleteCollectionError = signal(false);
+  deletingItem = signal(false);
+  deleteItemError = signal(false);
+
   items = signal<Item[]>([]);
   collectionId = signal<number>(0);
   collectionName = signal<string>('');
@@ -38,13 +47,21 @@ export class EditCollectionPage implements OnInit {
         // Load items only if collection exists
         this.itemService.getItems(collectionId).subscribe(itemData => {
           this.items.set(itemData);
+          this.pageLoading.set(false);
         });
-
       },
 
-      error: () => {
-        // Collection not found
-        this.router.navigate(['/not-found' ]);
+      error: error => {
+        this.pageLoading.set(false);
+
+          // Collection not found - error 404
+          if (error.status === 404) {
+            this.router.navigate(['/not-found']);
+            return;
+          }
+
+          // Handle other errors
+          this.pageError.set(true);
       }
     });
   }
@@ -54,8 +71,20 @@ export class EditCollectionPage implements OnInit {
       name: this.collectionName().trim()
     };
 
-    this.collectionService.updateCollection(this.collectionId(), payload).subscribe(() => {
-      this.router.navigate(['/collection', this.collectionId()]);
+    this.saveError.set(false);
+    this.deleteCollectionError.set(false);
+    this.deleteItemError.set(false);
+    this.saving.set(true);
+
+    this.collectionService.updateCollection(this.collectionId(), payload).subscribe({
+      next: () => {
+        this.router.navigate(['/collection', this.collectionId()]);
+      },
+
+      error: () => {
+        this.saveError.set(true);
+        this.saving.set(false);
+      }
     });
   }
 
@@ -67,8 +96,20 @@ export class EditCollectionPage implements OnInit {
     const confirmed = confirm('Delete this collection and all its items?');
     if (!confirmed) return;
 
-    this.collectionService.deleteCollection(this.collectionId()).subscribe(() => {
-      this.router.navigate(['/collections']);
+    this.saveError.set(false);
+    this.deleteCollectionError.set(false);
+    this.deleteItemError.set(false);
+    this.deletingCollection.set(true);
+
+    this.collectionService.deleteCollection(this.collectionId()).subscribe({
+      next: () => {
+        this.router.navigate(['/collections']);
+      },
+
+      error: () => {
+        this.deleteCollectionError.set(true);
+        this.deletingCollection.set(false);
+      }
     });
   }
 
@@ -76,10 +117,20 @@ export class EditCollectionPage implements OnInit {
     const confirmed = confirm('Delete this item?');
     if (!confirmed) return;
 
-    this.itemService.deleteItem(itemId).subscribe(() => {
-      this.items.update(items =>
-        items.filter(i => i.id !== itemId)
-      );
+    this.saveError.set(false);
+    this.deleteCollectionError.set(false);
+    this.deleteItemError.set(false);
+    this.deletingItem.set(true);
+
+    this.itemService.deleteItem(itemId).subscribe({
+      next: () => {
+        this.items.update(items => items.filter(i => i.id !== itemId));
+      },
+
+      error: () => {
+        this.deleteItemError.set(true);
+        this.deletingItem.set(false);
+      }
     });
   }
 

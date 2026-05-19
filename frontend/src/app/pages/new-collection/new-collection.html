@@ -11,9 +11,19 @@
   />
 </div>
 
+@if (saveError()) {
+  <p class="page-status">
+    Could not create collection.
+  </p>
+}
+
 <p>
-  <button (click)="createCollection()">
-    Create Collection
+  <button class="action-button" (click)="createCollection()" [disabled]="saving()">
+    @if (saving()) {
+      Creating...
+    } @else {
+      Create Collection
+    }
   </button>
 </p>
 

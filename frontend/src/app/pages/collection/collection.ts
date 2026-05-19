@@ -14,6 +14,9 @@ import { Item } from '../../models/item';
 })
 export class CollectionPage implements OnInit {
 
+  pageLoading = signal(true);
+  pageError = signal(false);
+
   items = signal<Item[]>([]);
   collectionId = signal<number>(0);
   collectionName = signal<string>('');
@@ -37,14 +40,23 @@ export class CollectionPage implements OnInit {
         // Load items only if collection exists
         this.itemService.getItems(collectionId).subscribe(itemData => {
           this.items.set(itemData);
+          this.pageLoading.set(false);
         });
       },
 
-      error: () => {
-        // Collection not found
-        this.router.navigate(['/not-found']);
+      error: error => {
+        this.pageLoading.set(false);
+
+          // Collection not found - error 404
+          if (error.status === 404) {
+            this.router.navigate(['/not-found']);
+            return;
+          }
+
+          // Handle other errors
+          this.pageError.set(true);
       }
     });
   }
-  
+
 }

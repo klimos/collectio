@@ -13,6 +13,9 @@ import { Collection } from '../../models/collection';
 })
 export class CollectionsPage implements OnInit {
 
+  pageLoading = signal(true);
+  pageError = signal(false);
+
   collections = signal<Collection[]>([]);
 
   constructor(
@@ -20,9 +23,17 @@ export class CollectionsPage implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.collectionService.getCollections().subscribe(data => {
-      data.sort((a, b) =>  a.name.localeCompare(b.name));
-      this.collections.set(data);
+    this.collectionService.getCollections().subscribe({
+      next: data => {
+        data.sort((a, b) =>  a.name.localeCompare(b.name));
+        this.collections.set(data);
+        this.pageLoading.set(false);
+      },
+
+      error: () => {
+        this.pageLoading.set(false);
+        this.pageError.set(true);
+      }
     });
   }
 

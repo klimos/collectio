@@ -13,6 +13,9 @@ import { ItemService } from '../../services/item';
 })
 export class NewItemPage {
 
+  saving = signal(false);
+  saveError = signal(false);
+
   name = signal('');
   description = signal('');
   collectionId: number;
@@ -35,8 +38,16 @@ export class NewItemPage {
       collectionId: this.collectionId,
     };
 
-    this.itemService.createItem(payload).subscribe(() => {
-      this.router.navigate(['/collection', this.collectionId]);
+    this.saving.set(true);
+    this.itemService.createItem(payload).subscribe({
+      next: () => {
+        this.router.navigate(['/collection', this.collectionId]);
+      },
+
+      error: () => {
+        this.saveError.set(true);
+        this.saving.set(false);
+      }
     });
   }
 
