@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
+import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-item',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ConfirmModalComponent],
   templateUrl: './item.html',
   styleUrl: './item.scss',
 })
@@ -15,6 +16,7 @@ export class ItemPage implements OnInit {
 
   pageLoading = signal(true);
   pageError = signal(false);
+  showDeleteModal = signal(false);
   deleting = signal(false);
   deleteError = signal(false);
 
@@ -51,12 +53,17 @@ export class ItemPage implements OnInit {
     });
   }
 
-  deleteItem(): void {
+  openDeleteModal(): void {
+    this.showDeleteModal.set(true);
+  }
+
+  closeDeleteModal(): void {
+    this.showDeleteModal.set(false);
+  }
+
+  confirmDeleteItem(): void {
     const itemData = this.item();
     if (!itemData) return;
-
-    const confirmed = confirm('Delete this item?');
-    if (!confirmed) return;
 
     this.deleting.set(true);
     this.itemService.deleteItem(itemData.id).subscribe({
@@ -67,6 +74,7 @@ export class ItemPage implements OnInit {
       error: () => {
         this.deleteError.set(true);
         this.deleting.set(false);
+        this.showDeleteModal.set(false);
       }
     });
   }

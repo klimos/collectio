@@ -5,11 +5,12 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CollectionService } from '../../services/collection';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
+import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-edit-collection',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, ConfirmModalComponent],
   templateUrl: './edit-collection.html',
   styleUrl: './edit-collection.scss',
 })
@@ -19,14 +20,17 @@ export class EditCollectionPage implements OnInit {
   pageError = signal(false);
   saving = signal(false);
   saveError = signal(false);
+  showDeleteCollectionModal = signal(false);
   deletingCollection = signal(false);
   deleteCollectionError = signal(false);
+  showDeleteItemModal = signal(false);
   deletingItem = signal(false);
   deleteItemError = signal(false);
 
   items = signal<Item[]>([]);
   collectionId = signal<number>(0);
   collectionName = signal<string>('');
+  itemToDelete = signal<number | null>(null);
 
   constructor(
     private route: ActivatedRoute,
@@ -92,10 +96,15 @@ export class EditCollectionPage implements OnInit {
     window.history.back();
   }
 
-  deleteCollection(): void {
-    const confirmed = confirm('Delete this collection and all its items?');
-    if (!confirmed) return;
+  openDeleteCollectionModal(): void {
+    this.showDeleteCollectionModal.set(true);
+  }
 
+  closeDeleteCollectionModal(): void {
+    this.showDeleteCollectionModal.set(false);
+  }
+
+  confirmDeleteCollection(): void {
     this.saveError.set(false);
     this.deleteCollectionError.set(false);
     this.deleteItemError.set(false);
@@ -109,14 +118,25 @@ export class EditCollectionPage implements OnInit {
       error: () => {
         this.deleteCollectionError.set(true);
         this.deletingCollection.set(false);
+        this.showDeleteCollectionModal.set(false);
       }
     });
   }
 
-  deleteItem(itemId: number): void {
-    const confirmed = confirm('Delete this item?');
-    if (!confirmed) return;
+  openDeleteItemModal(itemId: number): void {
+    this.itemToDelete.set(itemId);
+    this.showDeleteItemModal.set(true);
+  }
 
+  closeDeleteItemModal(): void {
+    this.itemToDelete.set(null);
+    this.showDeleteItemModal.set(false);
+  }
+
+  confirmDeleteItem(): void {
+    const itemId = this.itemToDelete();
+    if (!itemId) return;
+    
     this.saveError.set(false);
     this.deleteCollectionError.set(false);
     this.deleteItemError.set(false);
@@ -125,11 +145,14 @@ export class EditCollectionPage implements OnInit {
     this.itemService.deleteItem(itemId).subscribe({
       next: () => {
         this.items.update(items => items.filter(i => i.id !== itemId));
+        this.deletingItem.set(false);
+        this.closeDeleteItemModal();
       },
 
       error: () => {
         this.deleteItemError.set(true);
         this.deletingItem.set(false);
+        this.closeDeleteItemModal();
       }
     });
   }

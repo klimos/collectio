@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
+import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-edit-item',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, ConfirmModalComponent],
   templateUrl: './edit-item.html',
   styleUrl: './edit-item.scss',
 })
@@ -17,6 +18,7 @@ export class EditItemPage implements OnInit {
   pageError = signal(false);
   saving = signal(false);
   saveError = signal(false);
+  showDeleteModal = signal(false);
   deleting = signal(false);
   deleteError = signal(false);
 
@@ -86,12 +88,17 @@ export class EditItemPage implements OnInit {
     window.history.back();
   }
 
-  deleteItem(): void {
+  openDeleteModal(): void {
+    this.showDeleteModal.set(true);
+  }
+
+  closeDeleteModal(): void {
+    this.showDeleteModal.set(false);
+  }
+
+  confirmDeleteItem(): void {
     const itemId = this.itemId();
     if (!itemId) return;
-
-    const confirmed = confirm('Delete this item?');
-    if (!confirmed) return;
 
     this.saveError.set(false);
     this.deleteError.set(false);
@@ -105,6 +112,7 @@ export class EditItemPage implements OnInit {
       error: () => {
         this.deleteError.set(true);
         this.deleting.set(false);
+        this.showDeleteModal.set(false);
       }
     });
   }

@@ -1,0 +1,22 @@
+<div class="modal-backdrop">
+
+  <div class="modal">
+    <h2 class="modal-title">
+      {{ title }}
+    </h2>
+
+    <p class="modal-message">
+      {{ message }}
+    </p>
+
+    <div class="modal-actions">
+      <button class="secondary-button" (click)="cancel()">
+        {{ cancelText }}
+      </button>
+
+      <button class="danger-button" (click)="confirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
