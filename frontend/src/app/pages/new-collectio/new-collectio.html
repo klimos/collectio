@@ -18,7 +18,7 @@
 }
 
 <p>
-  <button class="action-button" (click)="createCollection()" [disabled]="saving()">
+  <button class="action-button" (click)="createCollectio()" [disabled]="saving()">
     @if (saving()) {
       Creating...
     } @else {
@@ -28,7 +28,7 @@
 </p>
 
 <p class="back-nav">
-  <a class="back-link" routerLink="/collections">
+  <a class="back-link" routerLink="/collectios">
     ← Back to collections
   </a>
 </p>

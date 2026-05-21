@@ -1,5 +1,5 @@
 package me.klimek.collectio.api.dto;
 
-public record CollectionRequest(
+public record CollectioRequest(
     String name
 ) {}

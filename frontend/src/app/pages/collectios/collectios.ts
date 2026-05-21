@@ -1,32 +1,32 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CollectionService } from '../../services/collection';
-import { Collection } from '../../models/collection';
+import { CollectioService } from '../../services/collectio';
+import { Collectio } from '../../models/collectio';
 
 @Component({
-  selector: 'app-collections',
+  selector: 'app-collectios',
   standalone: true,
   imports: [CommonModule, RouterModule],
-  templateUrl: './collections.html',
-  styleUrl: './collections.scss',
+  templateUrl: './collectios.html',
+  styleUrl: './collectios.scss',
 })
-export class CollectionsPage implements OnInit {
+export class CollectiosPage implements OnInit {
 
   pageLoading = signal(true);
   pageError = signal(false);
 
-  collections = signal<Collection[]>([]);
+  collectios = signal<Collectio[]>([]);
 
   constructor(
-    private collectionService: CollectionService
+    private collectioService: CollectioService
   ) {}
 
   ngOnInit(): void {
-    this.collectionService.getCollections().subscribe({
+    this.collectioService.getCollectios().subscribe({
       next: data => {
         data.sort((a, b) =>  a.name.localeCompare(b.name));
-        this.collections.set(data);
+        this.collectios.set(data);
         this.pageLoading.set(false);
       },
 

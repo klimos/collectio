@@ -2,54 +2,54 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { CollectionService } from '../../services/collection';
+import { CollectioService } from '../../services/collectio';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
-  selector: 'app-edit-collection',
+  selector: 'app-edit-collectio',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, ConfirmModalComponent],
-  templateUrl: './edit-collection.html',
-  styleUrl: './edit-collection.scss',
+  templateUrl: './edit-collectio.html',
+  styleUrl: './edit-collectio.scss',
 })
-export class EditCollectionPage implements OnInit {
+export class EditCollectioPage implements OnInit {
 
   pageLoading = signal(true);
   pageError = signal(false);
   saving = signal(false);
   saveError = signal(false);
-  showDeleteCollectionModal = signal(false);
-  deletingCollection = signal(false);
-  deleteCollectionError = signal(false);
+  showDeleteCollectioModal = signal(false);
+  deletingCollectio = signal(false);
+  deleteCollectioError = signal(false);
   showDeleteItemModal = signal(false);
   deletingItem = signal(false);
   deleteItemError = signal(false);
 
   items = signal<Item[]>([]);
-  collectionId = signal<number>(0);
-  collectionName = signal<string>('');
+  collectioId = signal<number>(0);
+  collectioName = signal<string>('');
   itemToDelete = signal<number | null>(null);
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private itemService: ItemService,
-    private collectionService: CollectionService
+    private collectioService: CollectioService
   ) {}
 
   ngOnInit(): void {
-    const collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
-    this.collectionId.set(collectionId);
+    const collectioId = Number(this.route.snapshot.paramMap.get('collectioId'));
+    this.collectioId.set(collectioId);
 
-    this.collectionService.getCollectionById(collectionId).subscribe({
-      next: collectionData => {
+    this.collectioService.getCollectioById(collectioId).subscribe({
+      next: collectioData => {
         // Load collection metadata
-        this.collectionName.set(collectionData.name);
+        this.collectioName.set(collectioData.name);
 
         // Load items only if collection exists
-        this.itemService.getItems(collectionId).subscribe(itemData => {
+        this.itemService.getItems(collectioId).subscribe(itemData => {
           this.items.set(itemData);
           this.pageLoading.set(false);
         });
@@ -70,19 +70,19 @@ export class EditCollectionPage implements OnInit {
     });
   }
 
-  updateCollection(): void {
+  updateCollectio(): void {
     const payload = {
-      name: this.collectionName().trim()
+      name: this.collectioName().trim()
     };
 
     this.saveError.set(false);
-    this.deleteCollectionError.set(false);
+    this.deleteCollectioError.set(false);
     this.deleteItemError.set(false);
     this.saving.set(true);
 
-    this.collectionService.updateCollection(this.collectionId(), payload).subscribe({
+    this.collectioService.updateCollectio(this.collectioId(), payload).subscribe({
       next: () => {
-        this.router.navigate(['/collection', this.collectionId()]);
+        this.router.navigate(['/collectio', this.collectioId()]);
       },
 
       error: () => {
@@ -96,29 +96,29 @@ export class EditCollectionPage implements OnInit {
     window.history.back();
   }
 
-  openDeleteCollectionModal(): void {
-    this.showDeleteCollectionModal.set(true);
+  openDeleteCollectioModal(): void {
+    this.showDeleteCollectioModal.set(true);
   }
 
-  closeDeleteCollectionModal(): void {
-    this.showDeleteCollectionModal.set(false);
+  closeDeleteCollectioModal(): void {
+    this.showDeleteCollectioModal.set(false);
   }
 
-  confirmDeleteCollection(): void {
+  confirmDeleteCollectio(): void {
     this.saveError.set(false);
-    this.deleteCollectionError.set(false);
+    this.deleteCollectioError.set(false);
     this.deleteItemError.set(false);
-    this.deletingCollection.set(true);
+    this.deletingCollectio.set(true);
 
-    this.collectionService.deleteCollection(this.collectionId()).subscribe({
+    this.collectioService.deleteCollectio(this.collectioId()).subscribe({
       next: () => {
-        this.router.navigate(['/collections']);
+        this.router.navigate(['/collectios']);
       },
 
       error: () => {
-        this.deleteCollectionError.set(true);
-        this.deletingCollection.set(false);
-        this.showDeleteCollectionModal.set(false);
+        this.deleteCollectioError.set(true);
+        this.deletingCollectio.set(false);
+        this.showDeleteCollectioModal.set(false);
       }
     });
   }
@@ -138,7 +138,7 @@ export class EditCollectionPage implements OnInit {
     if (!itemId) return;
     
     this.saveError.set(false);
-    this.deleteCollectionError.set(false);
+    this.deleteCollectioError.set(false);
     this.deleteItemError.set(false);
     this.deletingItem.set(true);
 

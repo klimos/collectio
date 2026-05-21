@@ -8,8 +8,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
 @Entity
-@Table(name = "collections")
-public class Collection {
+@Table(name = "collectios")
+public class Collectio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,14 +19,14 @@ public class Collection {
     private String name;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "collection", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "collectio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
 
 
-    public Collection() {
+    public Collectio() {
     }
 
-    public Collection(String name) {
+    public Collectio(String name) {
         this.name = name;
     }
 

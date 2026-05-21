@@ -18,14 +18,14 @@ export class NewItemPage {
 
   name = signal('');
   description = signal('');
-  collectionId: number;
+  collectioId: number;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private itemService: ItemService
   ) {
-    this.collectionId = Number(this.route.snapshot.paramMap.get('collectionId'));
+    this.collectioId = Number(this.route.snapshot.paramMap.get('collectioId'));
   }
 
   createItem(): void {
@@ -35,13 +35,13 @@ export class NewItemPage {
     const payload = {
       name: trimmedName,
       description: this.description().trim(),
-      collectionId: this.collectionId,
+      collectioId: this.collectioId,
     };
 
     this.saving.set(true);
     this.itemService.createItem(payload).subscribe({
       next: () => {
-        this.router.navigate(['/collection', this.collectionId]);
+        this.router.navigate(['/collectio', this.collectioId]);
       },
 
       error: () => {

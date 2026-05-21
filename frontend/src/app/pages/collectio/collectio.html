@@ -5,7 +5,7 @@
 @if (pageError()) {
   <div class="error">
     <p class="page-status">Something went wrong.</p>
-    <a class="button-link" routerLink="/collections">
+    <a class="button-link" routerLink="/collectios">
       Back to collections
     </a>
   </div>
@@ -13,14 +13,14 @@
 
 @if (!pageLoading() && !pageError()) {
   <div class="page-header">
-    <h1>{{ collectionName() }}</h1>
+    <h1>{{ collectioName() }}</h1>
 
     <div class="page-actions">
-      <a class="secondary-button-link" [routerLink]="['/collection', collectionId(), 'edit']">
+      <a class="secondary-button-link" [routerLink]="['/collectio', collectioId(), 'edit']">
         Edit
       </a>
 
-      <a class="button-link" [routerLink]="['/collection', collectionId(), 'new-item']">
+      <a class="button-link" [routerLink]="['/collectio', collectioId(), 'new-item']">
         New Item
       </a>
     </div>
@@ -43,7 +43,7 @@
   }
 
   <p class="back-nav">
-    <a class="back-link" routerLink="/collections">
+    <a class="back-link" routerLink="/collectios">
       ← Back to collections
     </a>
   </p>

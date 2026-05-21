@@ -11,24 +11,24 @@
     <h1>Collections</h1>
 
     <div class="page-actions">
-      <a class="button-link" routerLink="/collections/new">
+      <a class="button-link" routerLink="/collectios/new">
         New Collection
       </a>
     </div>
   </div>
 
-  <ul class="collection-list">
-    @for (collection of collections(); track collection.id) {
+  <ul class="collectio-list">
+    @for (collectio of collectios(); track collectio.id) {
       <li>
         <a class="forward-link"
-          [routerLink]="['/collection', collection.id]">
-          {{ collection.name }}
+          [routerLink]="['/collectio', collectio.id]">
+          {{ collectio.name }}
         </a>
       </li>
     }
   </ul>
 
-  @if (!collections().length) {
+  @if (!collectios().length) {
     <p class="page-status">
       You don't have any collection yet.
     </p>

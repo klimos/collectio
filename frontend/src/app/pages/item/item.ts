@@ -68,7 +68,7 @@ export class ItemPage implements OnInit {
     this.deleting.set(true);
     this.itemService.deleteItem(itemData.id).subscribe({
       next: () => {
-        this.router.navigate(['/collection', itemData.collection.id]);
+        this.router.navigate(['/collectio', itemData.collectio.id]);
       },
 
       error: () => {

@@ -8,6 +8,6 @@ import me.klimek.collectio.domain.Item;
 
 public interface ItemRepository extends JpaRepository<Item, Long> {
 
-    List<Item> findByCollectionId(Long collectionId);
+    List<Item> findByCollectioId(Long collectioId);
 
 }

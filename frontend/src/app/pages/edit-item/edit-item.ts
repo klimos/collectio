@@ -22,7 +22,7 @@ export class EditItemPage implements OnInit {
   deleting = signal(false);
   deleteError = signal(false);
 
-  collectionId = signal<number>(0);
+  collectioId = signal<number>(0);
   itemId = signal<number>(0);
   itemName = signal('');
   itemDescription = signal('');
@@ -42,7 +42,7 @@ export class EditItemPage implements OnInit {
         // Load item metadata
         this.itemName.set(itemData.name);
         this.itemDescription.set(itemData.description ?? '');
-        this.collectionId.set(itemData.collection.id);
+        this.collectioId.set(itemData.collectio.id);
         this.pageLoading.set(false);
       },
 
@@ -65,7 +65,7 @@ export class EditItemPage implements OnInit {
     const payload = {
       name: this.itemName().trim(),
       description: this.itemDescription().trim(),
-      collectionId: this.collectionId(),
+      collectioId: this.collectioId(),
     };
 
     this.saveError.set(false);
@@ -74,7 +74,7 @@ export class EditItemPage implements OnInit {
 
     this.itemService.updateItem(this.itemId(), payload).subscribe({
       next: () => {
-        this.router.navigate(['/collection', this.collectionId()]);
+        this.router.navigate(['/collectio', this.collectioId()]);
       },
 
       error: () => {
@@ -106,7 +106,7 @@ export class EditItemPage implements OnInit {
 
     this.itemService.deleteItem(itemId).subscribe({
       next: () => {
-        this.router.navigate(['/collection', this.collectionId()]);
+        this.router.navigate(['/collectio', this.collectioId()]);
       },
 
       error: () => {

@@ -17,17 +17,17 @@ public class Item {
     private String description;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "collection_id")
-    private Collection collection;
+    @JoinColumn(name = "collectio_id")
+    private Collectio collectio;
 
 
     public Item() {
     }
 
-    public Item(String name, String description, Collection collection) {
+    public Item(String name, String description, Collectio collectio) {
         this.name = name;
         this.description = description;
-        this.collection = collection;
+        this.collectio = collectio;
     }
 
 
@@ -51,12 +51,12 @@ public class Item {
         this.description = description;
     }
 
-    public Collection getCollection() {
-        return collection;
+    public Collectio getCollectio() {
+        return collectio;
     }
 
-    public void setCollection(Collection collection) {
-        this.collection = collection;
+    public void setCollectio(Collectio collectio) {
+        this.collectio = collectio;
     }
 
 }

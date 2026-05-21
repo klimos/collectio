@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { CollectionService } from './collection';
+import { CollectioService } from './collectio';
 
-describe('Collection', () => {
-  let service: CollectionService;
+describe('Collectio', () => {
+  let service: CollectioService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(CollectionService);
+    service = TestBed.inject(CollectioService);
   });
 
   it('should be created', () => {

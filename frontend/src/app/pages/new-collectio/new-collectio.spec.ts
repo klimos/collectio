@@ -1,16 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CollectionPage } from './collection';
 
-describe('Collection', () => {
-  let component: CollectionPage;
-  let fixture: ComponentFixture<CollectionPage>;
+import { NewCollectioPage } from './new-collectio';
+
+describe('NewCollectio', () => {
+  let component: NewCollectioPage;
+  let fixture: ComponentFixture<NewCollectioPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CollectionPage],
+      imports: [NewCollectioPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CollectionPage);
+    fixture = TestBed.createComponent(NewCollectioPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

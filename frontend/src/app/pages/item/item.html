@@ -5,7 +5,7 @@
 @if (pageError()) {
   <div class="error">
     <p class="page-status">Something went wrong.</p>
-    <a class="button-link" routerLink="/collections">
+    <a class="button-link" routerLink="/collectios">
       Back to collections
     </a>
   </div>  
@@ -40,7 +40,7 @@
     }
 
     <p class="back-nav">
-      <a class="back-link" [routerLink]="['/collection', itemData.collection.id]">
+      <a class="back-link" [routerLink]="['/collectio', itemData.collectio.id]">
         ← Back to collection
       </a>
     </p>

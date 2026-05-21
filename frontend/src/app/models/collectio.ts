@@ -1,4 +1,4 @@
-export interface Collection {
+export interface Collectio {
   id: number;
   name: string;
 }

@@ -11,8 +11,8 @@ export class ItemService {
 
   constructor(private http: HttpClient) {}
 
-  getItems(collectionId: number): Observable<Item[]> {
-      return this.http.get<Item[]>(`/api/items?collectionId=${collectionId}`);
+  getItems(collectioId: number): Observable<Item[]> {
+      return this.http.get<Item[]>(`/api/items?collectioId=${collectioId}`);
   }
 
   getItemById(id: number): Observable<Item> {

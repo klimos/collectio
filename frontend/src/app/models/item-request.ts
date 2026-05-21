@@ -1,5 +1,5 @@
 export interface ItemRequest {
   name: string;
   description: string;
-  collectionId: number;
+  collectioId: number;
 }

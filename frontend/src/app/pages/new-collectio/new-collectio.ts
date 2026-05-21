@@ -2,16 +2,16 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { CollectionService } from '../../services/collection';
+import { CollectioService } from '../../services/collectio';
 
 @Component({
-  selector: 'app-new-collection',
+  selector: 'app-new-collectio',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
-  templateUrl: './new-collection.html',
-  styleUrl: './new-collection.scss',
+  templateUrl: './new-collectio.html',
+  styleUrl: './new-collectio.scss',
 })
-export class NewCollectionPage {
+export class NewCollectioPage {
 
   saving = signal(false);
   saveError = signal(false);
@@ -19,11 +19,11 @@ export class NewCollectionPage {
   name = signal('');
 
   constructor(
-    private collectionService: CollectionService,
+    private collectioService: CollectioService,
     private router: Router
   ) {}
 
-  createCollection(): void {
+  createCollectio(): void {
     const trimmedName = this.name().trim();
     if (!trimmedName) return;
 
@@ -32,9 +32,9 @@ export class NewCollectionPage {
     };
 
     this.saving.set(true);
-    this.collectionService.createCollection(payload).subscribe({
+    this.collectioService.createCollectio(payload).subscribe({
       next: () => {
-        this.router.navigate(['/collections']);
+        this.router.navigate(['/collectios']);
       },
 
       error: () => {

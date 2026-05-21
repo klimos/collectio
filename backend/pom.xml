@@ -13,8 +13,8 @@
     <groupId>me.klimek.collectio</groupId>
     <artifactId>collectio</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>collectio</name>
-    <description>collectio - a collection management application</description>
+    <name>Collectio</name>
+    <description>Collectio - a collection management application</description>
 
     <properties>
         <java.version>25</java.version>

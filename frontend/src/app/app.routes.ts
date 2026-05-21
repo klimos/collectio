@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { CollectionsPage } from './pages/collections/collections';
-import { CollectionPage } from './pages/collection/collection';
-import { NewCollectionPage } from './pages/new-collection/new-collection';
-import { EditCollectionPage } from './pages/edit-collection/edit-collection';
+import { CollectiosPage } from './pages/collectios/collectios';
+import { CollectioPage } from './pages/collectio/collectio';
+import { NewCollectioPage } from './pages/new-collectio/new-collectio';
+import { EditCollectioPage } from './pages/edit-collectio/edit-collectio';
 import { ItemPage } from './pages/item/item';
 import { NewItemPage } from './pages/new-item/new-item';
 import { EditItemPage } from './pages/edit-item/edit-item';
@@ -11,32 +11,32 @@ import { NotFoundPage } from './pages/not-found/not-found';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'collections',
+    redirectTo: 'collectios',
     pathMatch: 'full',
   },
   {
-    path: 'collections',
-    component: CollectionsPage,
+    path: 'collectios',
+    component: CollectiosPage,
   },
   {
-    path: 'collection/:collectionId',
-    component: CollectionPage,
+    path: 'collectio/:collectioId',
+    component: CollectioPage,
   },
   {
     path: 'item/:itemId',
     component: ItemPage,
   },
   {
-    path: 'collections/new',
-    component: NewCollectionPage,
+    path: 'collectios/new',
+    component: NewCollectioPage,
   },
   {
-    path: 'collection/:collectionId/new-item',
+    path: 'collectio/:collectioId/new-item',
     component: NewItemPage,
   },
   {
-    path: 'collection/:collectionId/edit',
-    component: EditCollectionPage,
+    path: 'collectio/:collectioId/edit',
+    component: EditCollectioPage,
   },
   {
     path: 'item/:itemId/edit',
