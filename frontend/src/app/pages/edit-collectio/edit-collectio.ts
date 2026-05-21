@@ -6,6 +6,7 @@ import { CollectioService } from '../../services/collectio';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-edit-collectio',
@@ -16,16 +17,13 @@ import { ConfirmModalComponent } from '../../shared/components/confirm-modal/con
 })
 export class EditCollectioPage implements OnInit {
 
-  pageLoading = signal(true);
-  pageError = signal(false);
-  saving = signal(false);
-  saveError = signal(false);
+  pageLoadState = createAsyncState(true);
+  saveState = createAsyncState();
+  deleteCollectioState = createAsyncState();
+  deleteItemState = createAsyncState();
+
   showDeleteCollectioModal = signal(false);
-  deletingCollectio = signal(false);
-  deleteCollectioError = signal(false);
   showDeleteItemModal = signal(false);
-  deletingItem = signal(false);
-  deleteItemError = signal(false);
 
   items = signal<Item[]>([]);
   collectioId = signal<number>(0);
@@ -51,21 +49,21 @@ export class EditCollectioPage implements OnInit {
         // Load items only if collection exists
         this.itemService.getItems(collectioId).subscribe(itemData => {
           this.items.set(itemData);
-          this.pageLoading.set(false);
+          this.pageLoadState.stop();
         });
       },
 
       error: error => {
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
 
-          // Collection not found - error 404
-          if (error.status === 404) {
-            this.router.navigate(['/not-found']);
-            return;
-          }
+        // Collection not found - error 404
+        if (error.status === 404) {
+          this.router.navigate(['/not-found']);
+          return;
+        }
 
-          // Handle other errors
-          this.pageError.set(true);
+        // Handle other errors
+        this.pageLoadState.fail();
       }
     });
   }
@@ -75,10 +73,9 @@ export class EditCollectioPage implements OnInit {
       name: this.collectioName().trim()
     };
 
-    this.saveError.set(false);
-    this.deleteCollectioError.set(false);
-    this.deleteItemError.set(false);
-    this.saving.set(true);
+    this.saveState.start();
+    this.deleteCollectioState.reset();
+    this.deleteItemState.reset();
 
     this.collectioService.updateCollectio(this.collectioId(), payload).subscribe({
       next: () => {
@@ -86,9 +83,7 @@ export class EditCollectioPage implements OnInit {
       },
 
       error: () => {
-        this.saveError.set(true);
-        this.saving.set(false);
-      }
+        this.saveState.fail();      }
     });
   }
 
@@ -105,10 +100,9 @@ export class EditCollectioPage implements OnInit {
   }
 
   confirmDeleteCollectio(): void {
-    this.saveError.set(false);
-    this.deleteCollectioError.set(false);
-    this.deleteItemError.set(false);
-    this.deletingCollectio.set(true);
+    this.saveState.reset();
+    this.deleteCollectioState.start();
+    this.deleteItemState.reset();
 
     this.collectioService.deleteCollectio(this.collectioId()).subscribe({
       next: () => {
@@ -116,8 +110,7 @@ export class EditCollectioPage implements OnInit {
       },
 
       error: () => {
-        this.deleteCollectioError.set(true);
-        this.deletingCollectio.set(false);
+        this.deleteCollectioState.fail();
         this.showDeleteCollectioModal.set(false);
       }
     });
@@ -136,22 +129,20 @@ export class EditCollectioPage implements OnInit {
   confirmDeleteItem(): void {
     const itemId = this.itemToDelete();
     if (!itemId) return;
-    
-    this.saveError.set(false);
-    this.deleteCollectioError.set(false);
-    this.deleteItemError.set(false);
-    this.deletingItem.set(true);
+
+    this.saveState.reset();
+    this.deleteCollectioState.reset();
+    this.deleteItemState.start();
 
     this.itemService.deleteItem(itemId).subscribe({
       next: () => {
         this.items.update(items => items.filter(i => i.id !== itemId));
-        this.deletingItem.set(false);
+        this.deleteItemState.stop();
         this.closeDeleteItemModal();
       },
 
       error: () => {
-        this.deleteItemError.set(true);
-        this.deletingItem.set(false);
+        this.deleteItemState.fail();
         this.closeDeleteItemModal();
       }
     });

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-new-item',
@@ -13,8 +14,7 @@ import { ItemService } from '../../services/item';
 })
 export class NewItemPage {
 
-  saving = signal(false);
-  saveError = signal(false);
+  saveState = createAsyncState();
 
   name = signal('');
   description = signal('');
@@ -38,15 +38,14 @@ export class NewItemPage {
       collectioId: this.collectioId,
     };
 
-    this.saving.set(true);
+    this.saveState.start();
     this.itemService.createItem(payload).subscribe({
       next: () => {
         this.router.navigate(['/collectio', this.collectioId]);
       },
 
       error: () => {
-        this.saveError.set(true);
-        this.saving.set(false);
+        this.saveState.fail();
       }
     });
   }

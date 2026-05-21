@@ -24,15 +24,15 @@
   />
 </div>
 
-@if (saveError()) {
+@if (saveState.error()) {
   <p class="page-status">
     Could not create item.
   </p>
 }
 
 <p>
-  <button class="action-button" (click)="createItem()" [disabled]="saving()">
-    @if (saving()) {
+  <button class="action-button" (click)="createItem()" [disabled]="saveState.loading()">
+    @if (saveState.loading()) {
       Creating...
     } @else {
       Create Item

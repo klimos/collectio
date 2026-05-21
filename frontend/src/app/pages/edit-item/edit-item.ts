@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-edit-item',
@@ -14,13 +15,11 @@ import { ConfirmModalComponent } from '../../shared/components/confirm-modal/con
 })
 export class EditItemPage implements OnInit {
 
-  pageLoading = signal(true);
-  pageError = signal(false);
-  saving = signal(false);
-  saveError = signal(false);
+  pageLoadState = createAsyncState(true);
+  saveState = createAsyncState();
+  deleteState = createAsyncState();
+
   showDeleteModal = signal(false);
-  deleting = signal(false);
-  deleteError = signal(false);
 
   collectioId = signal<number>(0);
   itemId = signal<number>(0);
@@ -43,11 +42,11 @@ export class EditItemPage implements OnInit {
         this.itemName.set(itemData.name);
         this.itemDescription.set(itemData.description ?? '');
         this.collectioId.set(itemData.collectio.id);
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
       },
 
       error: error => {
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
 
         // Item not found - error 404
         if (error.status === 404) {
@@ -56,7 +55,7 @@ export class EditItemPage implements OnInit {
         }
 
         // Handle other errors
-        this.pageError.set(true);
+        this.pageLoadState.fail();
       }
     });
   }
@@ -68,9 +67,8 @@ export class EditItemPage implements OnInit {
       collectioId: this.collectioId(),
     };
 
-    this.saveError.set(false);
-    this.deleteError.set(false);
-    this.saving.set(true);
+    this.saveState.start();
+    this.deleteState.reset();
 
     this.itemService.updateItem(this.itemId(), payload).subscribe({
       next: () => {
@@ -78,8 +76,7 @@ export class EditItemPage implements OnInit {
       },
 
       error: () => {
-        this.saveError.set(true);
-        this.saving.set(false);
+        this.saveState.fail();
       }
     });
   }
@@ -100,9 +97,8 @@ export class EditItemPage implements OnInit {
     const itemId = this.itemId();
     if (!itemId) return;
 
-    this.saveError.set(false);
-    this.deleteError.set(false);
-    this.deleting.set(true);
+    this.saveState.reset();
+    this.deleteState.start();
 
     this.itemService.deleteItem(itemId).subscribe({
       next: () => {
@@ -110,8 +106,7 @@ export class EditItemPage implements OnInit {
       },
 
       error: () => {
-        this.deleteError.set(true);
-        this.deleting.set(false);
+        this.deleteState.fail();
         this.showDeleteModal.set(false);
       }
     });

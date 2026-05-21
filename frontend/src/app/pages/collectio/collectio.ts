@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CollectioService } from '../../services/collectio';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-collectio',
@@ -14,8 +15,7 @@ import { Item } from '../../models/item';
 })
 export class CollectioPage implements OnInit {
 
-  pageLoading = signal(true);
-  pageError = signal(false);
+  pageLoadState = createAsyncState(true);
 
   items = signal<Item[]>([]);
   collectioId = signal<number>(0);
@@ -40,21 +40,21 @@ export class CollectioPage implements OnInit {
         // Load items only if collection exists
         this.itemService.getItems(collectioId).subscribe(itemData => {
           this.items.set(itemData);
-          this.pageLoading.set(false);
+          this.pageLoadState.stop();
         });
       },
 
       error: error => {
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
 
-          // Collection not found - error 404
-          if (error.status === 404) {
-            this.router.navigate(['/not-found']);
-            return;
-          }
+        // Collection not found - error 404
+        if (error.status === 404) {
+          this.router.navigate(['/not-found']);
+          return;
+        }
 
-          // Handle other errors
-          this.pageError.set(true);
+        // Handle other errors
+        this.pageLoadState.fail();
       }
     });
   }

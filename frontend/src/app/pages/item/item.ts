@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
 import { Item } from '../../models/item';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-item',
@@ -14,11 +15,10 @@ import { ConfirmModalComponent } from '../../shared/components/confirm-modal/con
 })
 export class ItemPage implements OnInit {
 
-  pageLoading = signal(true);
-  pageError = signal(false);
+  pageLoadState = createAsyncState(true);
+  deleteState = createAsyncState();
+
   showDeleteModal = signal(false);
-  deleting = signal(false);
-  deleteError = signal(false);
 
   item = signal<Item | null>(null);
 
@@ -35,11 +35,11 @@ export class ItemPage implements OnInit {
       next: itemData => {
         // Load item metadata
         this.item.set(itemData);
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
       },
 
       error: error => {
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
 
         // Item not found - error 404
         if (error.status === 404) {
@@ -48,7 +48,7 @@ export class ItemPage implements OnInit {
         }
 
         // Handle other errors
-        this.pageError.set(true);
+        this.pageLoadState.fail();
       }
     });
   }
@@ -65,15 +65,15 @@ export class ItemPage implements OnInit {
     const itemData = this.item();
     if (!itemData) return;
 
-    this.deleting.set(true);
+    this.deleteState.start();
+
     this.itemService.deleteItem(itemData.id).subscribe({
       next: () => {
         this.router.navigate(['/collectio', itemData.collectio.id]);
       },
 
       error: () => {
-        this.deleteError.set(true);
-        this.deleting.set(false);
+        this.deleteState.fail();
         this.showDeleteModal.set(false);
       }
     });

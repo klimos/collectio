@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { CollectioService } from '../../services/collectio';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-new-collectio',
@@ -13,8 +14,7 @@ import { CollectioService } from '../../services/collectio';
 })
 export class NewCollectioPage {
 
-  saving = signal(false);
-  saveError = signal(false);
+  saveState = createAsyncState();
 
   name = signal('');
 
@@ -31,15 +31,15 @@ export class NewCollectioPage {
       name: trimmedName
     };
 
-    this.saving.set(true);
+    this.saveState.start();
+
     this.collectioService.createCollectio(payload).subscribe({
       next: () => {
         this.router.navigate(['/collectios']);
       },
 
       error: () => {
-        this.saveError.set(true);
-        this.saving.set(false);
+        this.saveState.fail();
       }
     });
   }

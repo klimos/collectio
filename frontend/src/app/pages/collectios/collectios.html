@@ -1,12 +1,12 @@
-@if (pageLoading()) {
+@if (pageLoadState.loading()) {
   <p class="page-status">Loading...</p>
 }
 
-@if (pageError()) {
+@if (pageLoadState.error()) {
   <p class="page-status">Something went wrong.</p>
 }
 
-@if (!pageLoading() && !pageError()) {
+@if (!pageLoadState.loading() && !pageLoadState.error()) {
   <div class="page-header">
     <h1>Collections</h1>
 

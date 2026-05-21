@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CollectioService } from '../../services/collectio';
 import { Collectio } from '../../models/collectio';
+import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
   selector: 'app-collectios',
@@ -13,8 +14,7 @@ import { Collectio } from '../../models/collectio';
 })
 export class CollectiosPage implements OnInit {
 
-  pageLoading = signal(true);
-  pageError = signal(false);
+  pageLoadState = createAsyncState(true);
 
   collectios = signal<Collectio[]>([]);
 
@@ -27,12 +27,11 @@ export class CollectiosPage implements OnInit {
       next: data => {
         data.sort((a, b) =>  a.name.localeCompare(b.name));
         this.collectios.set(data);
-        this.pageLoading.set(false);
+        this.pageLoadState.stop();
       },
 
       error: () => {
-        this.pageLoading.set(false);
-        this.pageError.set(true);
+        this.pageLoadState.fail();
       }
     });
   }

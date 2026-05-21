@@ -1,8 +1,8 @@
-@if (pageLoading()) {
+@if (pageLoadState.loading()) {
   <p class="page-status">Loading...</p>
 }
 
-@if (pageError()) {
+@if (pageLoadState.error()) {
   <div class="error">
     <p class="page-status">Something went wrong.</p>
     <a class="button-link" routerLink="/collectios">
@@ -11,7 +11,7 @@
   </div>
 }
 
-@if (!pageLoading() && !pageError()) {
+@if (!pageLoadState.loading() && !pageLoadState.error()) {
   <div class="page-header">
     <h1>Edit Collection</h1>
 
@@ -19,8 +19,8 @@
       <button
         class="danger-button"
         (click)="openDeleteCollectioModal()"
-        [disabled]="deletingCollectio()">
-        @if (deletingCollectio()) {
+        [disabled]="deleteCollectioState.loading()">
+        @if (deleteCollectioState.loading()) {
           Deleting...
         } @else {
           Delete Collection
@@ -29,19 +29,19 @@
     </div>
   </div>
 
-  @if (saveError()) {
+  @if (saveState.error()) {
     <p class="page-status">
       Could not update collection.
     </p>
   }
 
-  @if (deleteCollectioError()) {
+  @if (deleteCollectioState.error()) {
     <p class="page-status">
       Could not delete collection.
     </p>
   }
 
-  @if (deleteItemError()) {
+  @if (deleteItemState.error()) {
     <p class="page-status">
       Could not delete item.
     </p>
@@ -73,7 +73,7 @@
           <button
             class="item-delete-button"
             (click)="openDeleteItemModal(item.id)"
-            [disabled]="deletingItem()">
+            [disabled]="deleteItemState.loading()">
             Delete
           </button>
         </div>
@@ -88,8 +88,8 @@
   }
 
   <div class="form-actions">
-  <button class="action-button" (click)="updateCollectio()" [disabled]="saving()">
-    @if (saving()) {
+  <button class="action-button" (click)="updateCollectio()" [disabled]="saveState.loading()">
+    @if (saveState.loading()) {
       Saving...
     } @else {
       Save Changes
