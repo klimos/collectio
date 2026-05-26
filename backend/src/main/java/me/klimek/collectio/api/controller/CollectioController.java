@@ -1,6 +1,7 @@
 package me.klimek.collectio.api.controller;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -37,13 +38,13 @@ public class CollectioController {
     }
 
     @PostMapping
-    public Collectio create(@RequestBody CollectioRequest request) {
+    public Collectio create(@Valid @RequestBody CollectioRequest request) {
         Collectio collectio = new Collectio(request.name());
         return collectioRepository.save(collectio);
     }
 
     @PutMapping("/{id}")
-    public Collectio update(@PathVariable Long id, @RequestBody CollectioRequest request) {
+    public Collectio update(@PathVariable Long id, @Valid @RequestBody CollectioRequest request) {
         Collectio collectio = getCollectioById(id);
         collectio.setName(request.name());
         return collectioRepository.save(collectio);

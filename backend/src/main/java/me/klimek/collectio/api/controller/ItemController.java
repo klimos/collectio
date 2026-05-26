@@ -1,6 +1,7 @@
 package me.klimek.collectio.api.controller;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +46,7 @@ public class ItemController {
     }
 
     @PostMapping
-    public Item create(@RequestBody ItemRequest request) {
+    public Item create(@Valid @RequestBody ItemRequest request) {
         Collectio collectio = collectioRepository.findById(request.collectioId()).orElseThrow(() ->
                 new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -58,7 +59,7 @@ public class ItemController {
     }
 
     @PutMapping("/{id}")
-    public Item update(@PathVariable Long id, @RequestBody ItemRequest request) {
+    public Item update(@PathVariable Long id, @Valid @RequestBody ItemRequest request) {
         Item item = getItemById(id);
 
         Collectio collectio = collectioRepository.findById(request.collectioId()).orElseThrow(() ->
