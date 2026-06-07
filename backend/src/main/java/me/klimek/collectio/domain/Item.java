@@ -1,5 +1,10 @@
 package me.klimek.collectio.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -19,6 +24,10 @@ public class Item {
     @ManyToOne(optional = false)
     @JoinColumn(name = "collectio_id")
     private Collectio collectio;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ItemAttribute> attributes = new ArrayList<>();
 
 
     public Item() {
@@ -57,6 +66,10 @@ public class Item {
 
     public void setCollectio(Collectio collectio) {
         this.collectio = collectio;
+    }
+
+    public List<ItemAttribute> getAttributes() {
+        return attributes;
     }
 
 }

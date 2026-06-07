@@ -1,0 +1,25 @@
+{
+    "name": "The Witcher 3: Wild Hunt",
+    "description": "An open-world RPG based on the prose of Andrzej Sapkowski",
+    "collectioId": "${collectioId}",
+    "attributes": [
+        {"attributeDefinitionId": 1, "value": "The Witcher"},
+        {"attributeDefinitionId": 2, "value": "RPG"},
+        {"attributeDefinitionId": 3, "value": "CD Projekt Red"},
+        {"attributeDefinitionId": 4, "value": "CD Projekt"},
+        {"attributeDefinitionId": 5, "value": "PlayStation 5"},
+        {"attributeDefinitionId": 6, "value": "2022"},
+        {"attributeDefinitionId": 7, "value": "12"},
+        {"attributeDefinitionId": 8, "value": "14"},
+        {"attributeDefinitionId": 9, "value": "PPSA03977"},
+        {"attributeDefinitionId": 10, "value": "Complete Edition"},
+        {"attributeDefinitionId": 11, "value": "PAL"},
+        {"attributeDefinitionId": 12, "value": "English"},
+        {"attributeDefinitionId": 13, "value": "Sealed"},
+        {"attributeDefinitionId": 14, "value": "New"},
+        {"attributeDefinitionId": 15, "value": "https://www.metacritic.com/game/the-witcher-3-wild-hunt"},
+        {"attributeDefinitionId": 16, "value": "https://www.mobygames.com/game/76174/the-witcher-3-wild-hunt/"},
+        {"attributeDefinitionId": 17, "value": "Completed"},
+        {"attributeDefinitionId": 18, "value": "One of the best games ever made"}
+    ]
+}

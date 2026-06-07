@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-
 @Entity
 @Table(name = "collectios")
 public class Collectio {
@@ -18,16 +17,21 @@ public class Collectio {
     @Column(nullable = false)
     private String name;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "collectio_type_id")
+    private CollectioType collectioType;
+
     @JsonIgnore
     @OneToMany(mappedBy = "collectio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Item> items = new ArrayList<>();
-
+ 
 
     public Collectio() {
     }
 
-    public Collectio(String name) {
+    public Collectio(String name, CollectioType collectioType) {
         this.name = name;
+        this.collectioType = collectioType;
     }
 
 
@@ -39,12 +43,20 @@ public class Collectio {
         return name;
     }
 
-    public List<Item> getItems() {
-        return items;
-    }
-
     public void setName(String name) {
         this.name = name;
+    }
+
+    public CollectioType getCollectioType() {
+        return collectioType;
+    }
+
+    public void setCollectioType(CollectioType collectioType) {
+        this.collectioType = collectioType;
+    }
+
+    public List<Item> getItems() {
+        return items;
     }
 
 }
