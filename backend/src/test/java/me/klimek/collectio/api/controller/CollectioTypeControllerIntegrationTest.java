@@ -46,7 +46,8 @@ public class CollectioTypeControllerIntegrationTest {
         mockMvc.perform(get("/api/collectio-types"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("Video Games"))
-                .andExpect(jsonPath("$[0].attributes").isArray());
+                .andExpect(jsonPath("$[0].attributes").isArray())
+                .andExpect(jsonPath("$[0].attributes.length()").value(18));
     }
 
     @Test

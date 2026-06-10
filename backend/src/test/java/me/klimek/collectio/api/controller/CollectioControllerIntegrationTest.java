@@ -83,6 +83,32 @@ public class CollectioControllerIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void validateGetReturnsCollectioType() throws Exception {
+        Collectio collectio = collectioRepository.save(
+                new Collectio("Collectio With Type", collectioType));
+
+        mockMvc.perform(get("/api/collectios/{id}", collectio.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.collectioType").exists())
+                .andExpect(jsonPath("$.collectioType.name").value("Video Games"))
+                .andExpect(jsonPath("$.collectioType.attributes").isArray())
+                .andExpect(jsonPath("$.collectioType.attributes.length()").value(18));
+    }
+
+    @Test
+    void validateGetReturnsItemCount() throws Exception {
+        Collectio collectio = collectioRepository.save(
+                new Collectio("Collectio With Items", collectioType));
+        itemRepository.save(new Item("First Item", null, collectio));
+        itemRepository.save(new Item("Second Item", null, collectio));
+        itemRepository.save(new Item("Third Item", null, collectio));
+
+        mockMvc.perform(get("/api/collectios/{id}", collectio.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.itemCount").value(3));
+    }
+
 
 // ================================================================================================
 // Validate POST Methods

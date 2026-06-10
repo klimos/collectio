@@ -130,6 +130,56 @@ public class ItemControllerIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void validateGetReturnsCollectioTypeId() throws Exception {
+        Collectio collectio = collectioRepository.save(
+                new Collectio("Get Item Type Id Collectio", collectioType));
+        Item item = itemRepository.save(
+                new Item("Item", null, collectio));
+
+        mockMvc.perform(get("/api/items/{id}", item.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.collectio.collectioTypeId")
+                        .value(collectioType.getId().intValue()));
+    }
+
+    @Test
+    void validateGetReturnsAttributes() throws Exception {
+        Collectio collectio = collectioRepository.save(
+                new Collectio("Get Item Attributes Collectio", collectioType));
+        Item item = itemRepository.save(
+                new Item("Item With Attributes", null, collectio));
+        itemAttributeRepository.save(
+                new ItemAttribute(item, genreDefinition, "RPG"));
+        itemAttributeRepository.save(
+                new ItemAttribute(item, platformDefinition, "PC"));
+
+        mockMvc.perform(get("/api/items/{id}", item.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.attributes").isArray())
+                .andExpect(jsonPath("$.attributes.length()").value(2))
+                .andExpect(jsonPath("$.attributes[?(@.key == 'genre')].value").value("RPG"))
+                .andExpect(jsonPath("$.attributes[?(@.key == 'platform')].value").value("PC"));
+    }
+
+    @Test
+    void validateGetItemReturnsEffectiveLabel() throws Exception {
+        AttributeDefinition identifierDefinition = attributeDefinitionRepository
+                .findByKey("identifier").orElseThrow();
+
+        Collectio collectio = collectioRepository.save(
+                new Collectio("Get Item Label Collectio", collectioType));
+        Item item = itemRepository.save(
+                new Item("Item With Identifier", null, collectio));
+        itemAttributeRepository.save(
+                new ItemAttribute(item, identifierDefinition, "CUSA00527"));
+
+        mockMvc.perform(get("/api/items/{id}", item.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.attributes[?(@.key == 'identifier')].effectiveLabel")
+                        .value("SKU / EAN"));
+    }
+
 
 // ================================================================================================
 // Validate POST methods
