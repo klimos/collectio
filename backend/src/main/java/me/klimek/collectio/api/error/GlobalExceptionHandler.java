@@ -18,8 +18,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiErrorResponse> handleResponseStatusException(
             ResponseStatusException ex,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
 
         ApiErrorResponse response = new ApiErrorResponse(
@@ -36,8 +36,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidationException(
             MethodArgumentNotValidException ex,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+
         String message = ex.getBindingResult().getFieldErrors().getFirst().getDefaultMessage();
 
         ApiErrorResponse response = new ApiErrorResponse(
@@ -54,8 +54,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleGenericException(
             Exception ex,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+
         ApiErrorResponse response = new ApiErrorResponse(
                 LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),

@@ -24,9 +24,9 @@ export class CollectiosPage implements OnInit {
 
   ngOnInit(): void {
     this.collectioService.getCollectios().subscribe({
-      next: data => {
-        data.sort((a, b) =>  a.name.localeCompare(b.name));
-        this.collectios.set(data);
+      next: colectiosData => {
+        colectiosData.sort((a, b) =>  a.name.localeCompare(b.name));
+        this.collectios.set(colectiosData);
         this.pageLoadState.stop();
       },
 

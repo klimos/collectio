@@ -1,8 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ItemService } from '../../services/item';
+import { CollectioTypeService } from '../../services/collectio-type';
+import { CollectioService } from '../../services/collectio';
+import { AttributeDefinition } from '../../models/attribute-definition';
 import { createAsyncState } from '../../shared/state/async-state';
 
 @Component({
@@ -12,20 +15,55 @@ import { createAsyncState } from '../../shared/state/async-state';
   templateUrl: './new-item.html',
   styleUrl: './new-item.scss',
 })
-export class NewItemPage {
+export class NewItemPage implements OnInit {
 
+  pageLoadState = createAsyncState(true);
   saveState = createAsyncState();
 
   name = signal('');
   description = signal('');
   collectioId: number;
+  attributeDefinitions = signal<AttributeDefinition[]>([]);
+  attributeValues: Record<number, string> = {};
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private itemService: ItemService
+    private itemService: ItemService,
+    private collectioService: CollectioService,
+    private collectioTypeService: CollectioTypeService
   ) {
     this.collectioId = Number(this.route.snapshot.paramMap.get('collectioId'));
+  }
+
+  ngOnInit(): void {
+    this.collectioService.getCollectioById(this.collectioId).subscribe({
+      next: collectioData => {
+        this.collectioTypeService.getCollectioTypeById(collectioData.collectioType.id).subscribe({
+          next: typeData => {
+            this.attributeDefinitions.set(typeData.attributes);
+            this.pageLoadState.stop();
+          },
+
+          error: () => {
+            this.pageLoadState.fail();
+          }
+        });
+      },
+
+      error: error => {
+        this.pageLoadState.stop();
+        if (error.status === 404) {
+          this.router.navigate(['/not-found']);
+          return;
+        }
+        this.pageLoadState.fail();
+      }
+    });
+  }
+
+  setAttribute(id: number, value: string): void {
+    this.attributeValues[id] = value;
   }
 
   createItem(): void {
@@ -36,6 +74,12 @@ export class NewItemPage {
       name: trimmedName,
       description: this.description().trim(),
       collectioId: this.collectioId,
+      attributes: Object.entries(this.attributeValues)
+        .filter(([_, v]) => v.trim() !== '')
+        .map(([id, value]) => ({
+          attributeDefinitionId: Number(id),
+          value: value.trim()
+        }))
     };
 
     this.saveState.start();

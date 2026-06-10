@@ -1,34 +1,66 @@
-<h1>New Collection</h1>
-
-<div class="form-group">
-  <label for="name">Name</label>
-
-  <input
-    id="name"
-    type="text"
-    [(ngModel)]="name"
-    placeholder="Collection name"
-  />
-</div>
-
-@if (saveState.error()) {
-  <p class="page-status">
-    Could not create collection.
-  </p>
+@if (pageLoadState.loading()) {
+  <p class="page-status">Loading...</p>
 }
 
-<p>
-  <button class="action-button" (click)="createCollectio()" [disabled]="saveState.loading()">
-    @if (saveState.loading()) {
-      Creating...
-    } @else {
-      Create Collection
-    }
-  </button>
-</p>
+@if (pageLoadState.error()) {
+  <div class="error">
+    <p class="page-status">Something went wrong.</p>
+    <a class="button-link" routerLink="/collectios">
+      Back to collections
+    </a>
+  </div>
+}
 
-<p class="back-nav">
-  <a class="back-link" routerLink="/collectios">
-    ← Back to collections
-  </a>
-</p>
+@if (!pageLoadState.loading() && !pageLoadState.error()) {
+  <h1>New Collection</h1>
+
+  <div class="form-group">
+    <label for="type">Type</label>
+
+    <select
+      id="type"
+      [ngModel]="selectedCollectioTypeId()"
+      (ngModelChange)="selectedCollectioTypeId.set(+$event)">
+      <option [ngValue]="null" disabled>Select a collection type...</option>
+      @for (type of collectioTypes(); track type.id) {
+        <option [value]="type.id">{{ type.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="name">Name</label>
+
+    <input
+      id="name"
+      type="text"
+      [(ngModel)]="name"
+      placeholder="Collection name"
+    />
+  </div>
+
+  @if (saveState.error()) {
+    <p class="page-status">
+      Could not create collection.
+    </p>
+  }
+
+  <p>
+    <button
+      class="action-button"
+      (click)="createCollectio()"
+      [disabled]="saveState.loading() || !selectedCollectioTypeId()">
+      @if (saveState.loading()) {
+        Creating...
+      } @else {
+        Create Collection
+      }
+    </button>
+  </p>
+
+  <p class="back-nav">
+    <a class="back-link" routerLink="/collectios">
+      ← Back to collections
+    </a>
+  </p>
+}

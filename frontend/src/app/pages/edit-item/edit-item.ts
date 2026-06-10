@@ -2,7 +2,9 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { CollectioTypeService } from '../../services/collectio-type';
 import { ItemService } from '../../services/item';
+import { AttributeDefinition } from '../../models/attribute-definition';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 import { createAsyncState } from '../../shared/state/async-state';
 
@@ -25,11 +27,14 @@ export class EditItemPage implements OnInit {
   itemId = signal<number>(0);
   itemName = signal('');
   itemDescription = signal('');
+  attributeDefinitions = signal<AttributeDefinition[]>([]);
+  attributeValues: Record<number, string> = {};
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private itemService: ItemService
+    private itemService: ItemService,
+    private collectioTypeService: CollectioTypeService
   ) {}
 
   ngOnInit(): void {
@@ -38,11 +43,29 @@ export class EditItemPage implements OnInit {
 
     this.itemService.getItemById(itemId).subscribe({
       next: itemData => {
-        // Load item metadata
         this.itemName.set(itemData.name);
         this.itemDescription.set(itemData.description ?? '');
         this.collectioId.set(itemData.collectio.id);
-        this.pageLoadState.stop();
+
+        // Load attribute definitions for this collectio type
+        this.collectioTypeService.getCollectioTypeById(
+          itemData.collectio.collectioTypeId
+        ).subscribe({
+          next: typeData => {
+            this.attributeDefinitions.set(typeData.attributes);
+
+            // Pre-populate existing attribute values
+            itemData.attributes.forEach(attr => {
+              this.attributeValues[attr.attributeDefinitionId] = attr.value;
+            });
+
+            this.pageLoadState.stop();
+          },
+
+          error: () => {
+            this.pageLoadState.fail();
+          },
+        });
       },
 
       error: error => {
@@ -60,11 +83,21 @@ export class EditItemPage implements OnInit {
     });
   }
 
+  setAttribute(id: number, value: string): void {
+    this.attributeValues[id] = value;
+  }
+
   updateItem(): void {
     const payload = {
       name: this.itemName().trim(),
       description: this.itemDescription().trim(),
       collectioId: this.collectioId(),
+      attributes: Object.entries(this.attributeValues)
+        .filter(([_, v]) => v.trim() !== '')
+        .map(([id, value]) => ({
+          attributeDefinitionId: Number(id),
+          value: value.trim()
+        }))
     };
 
     this.saveState.start();

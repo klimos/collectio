@@ -48,6 +48,24 @@
   }
 
   <div class="form-group">
+    <label for="type">Type</label>
+    <select
+      id="type"
+      [ngModel]="collectioTypeId()"
+      (ngModelChange)="collectioTypeId.set(+$event)"
+      [disabled]="hasItems()">
+      @for (type of collectioTypes(); track type.id) {
+        <option [value]="type.id">{{ type.name }}</option>
+      }
+    </select>
+    @if (hasItems()) {
+      <p class="field-hint">
+        Collection type cannot be changed because this collection already contains items.
+      </p>
+    }
+  </div>
+
+  <div class="form-group">
     <label for="name">Name</label>
 
     <input

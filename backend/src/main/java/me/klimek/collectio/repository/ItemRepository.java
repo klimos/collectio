@@ -10,4 +10,6 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     List<Item> findByCollectioId(Long collectioId);
 
+    int countByCollectioId(Long collectioId);
+
 }

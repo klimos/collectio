@@ -60,14 +60,35 @@
     />
   </div>
 
-  <div class="form-actions">
-  <button class="action-button" (click)="updateItem()" [disabled]="saveState.loading()">
-    @if (saveState.loading()) {
-      Saving...
-    } @else {
-      Save Changes
+  @if (attributeDefinitions().length) {
+    @for (attr of attributeDefinitions(); track attr.id) {
+      <div class="form-group">
+        <label [for]="'attr-' + attr.id">
+          {{ attr.effectiveLabel }}
+          @if (attr.required) {
+            <span class="required-marker">*</span>
+          }
+        </label>
+
+        <input
+          [id]="'attr-' + attr.id"
+          type="text"
+          [ngModel]="attributeValues[attr.id]"
+          (ngModelChange)="setAttribute(attr.id, $event)"
+          [placeholder]="attr.effectiveLabel"
+        />
+      </div>
     }
-  </button>
+  }
+
+  <div class="form-actions">
+    <button class="action-button" (click)="updateItem()" [disabled]="saveState.loading()">
+      @if (saveState.loading()) {
+        Saving...
+      } @else {
+        Save Changes
+      }
+    </button>
 
     <button class="danger-secondary-button" (click)="cancelChanges()">
       Cancel Changes

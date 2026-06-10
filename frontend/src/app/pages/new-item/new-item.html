@@ -1,47 +1,83 @@
-<h1>New Item</h1>
-
-<div class="form-group">
-  <label for="name">Name</label>
-
-  <input
-    id="name"
-    type="text"
-    [ngModel]="name()"
-    (ngModelChange)="name.set($event)"
-    placeholder="Item name"
-  />
-</div>
-
-<div class="form-group">
-  <label for="description">Description</label>
-
-  <input
-    id="description"
-    type="text"
-    [ngModel]="description()"
-    (ngModelChange)="description.set($event)"
-    placeholder="Description"
-  />
-</div>
-
-@if (saveState.error()) {
-  <p class="page-status">
-    Could not create item.
-  </p>
+@if (pageLoadState.loading()) {
+  <p class="page-status">Loading...</p>
 }
 
-<p>
-  <button class="action-button" (click)="createItem()" [disabled]="saveState.loading()">
-    @if (saveState.loading()) {
-      Creating...
-    } @else {
-      Create Item
-    }
-  </button>
-</p>
+@if (pageLoadState.error()) {
+  <div class="error">
+    <p class="page-status">Something went wrong.</p>
+    <a class="button-link" routerLink="/collectios">
+      Back to collections
+    </a>
+  </div>
+}
 
-<p class="back-nav">
-  <a class="back-link" [routerLink]="['/collectio', collectioId]">
-    ← Back to collection
-  </a>
-</p>
+@if (!pageLoadState.loading() && !pageLoadState.error()) {
+  <h1>New Item</h1>
+
+  <div class="form-group">
+    <label for="name">Name</label>
+
+    <input
+      id="name"
+      type="text"
+      [ngModel]="name()"
+      (ngModelChange)="name.set($event)"
+      placeholder="Item name"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+
+    <input
+      id="description"
+      type="text"
+      [ngModel]="description()"
+      (ngModelChange)="description.set($event)"
+      placeholder="Description"
+    />
+  </div>
+
+  @if (attributeDefinitions().length) {
+    @for (attr of attributeDefinitions(); track attr.id) {
+      <div class="form-group">
+        <label [for]="'attr-' + attr.id">
+          {{ attr.effectiveLabel }}
+          @if (attr.required) {
+            <span class="required-marker">*</span>
+          }
+        </label>
+        
+        <input
+          [id]="'attr-' + attr.id"
+          type="text"
+          [ngModel]="attributeValues[attr.id]"
+          (ngModelChange)="setAttribute(attr.id, $event)"
+          [placeholder]="attr.effectiveLabel"
+        />
+      </div>
+    }
+  }
+
+  @if (saveState.error()) {
+    <p class="page-status">
+      Could not create item.
+    </p>
+  }
+
+  <p>
+    <button class="action-button" (click)="createItem()" [disabled]="saveState.loading()">
+      @if (saveState.loading()) {
+        Creating...
+      } @else {
+        Create Item
+      }
+    </button>
+  </p>
+
+  <p class="back-nav">
+    <a class="back-link" [routerLink]="['/collectio', collectioId]">
+      ← Back to collection
+    </a>
+  </p>
+}

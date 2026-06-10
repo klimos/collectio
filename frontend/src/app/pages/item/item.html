@@ -31,7 +31,24 @@
       </div>
     </div>
 
-    <p>{{ itemData.description }}</p>
+    @if (itemData.description) {
+      <p>{{ itemData.description }}</p>
+    }
+
+    @if (itemData.attributes && itemData.attributes.length > 0) {
+      <table class="attributes-table">
+        <tbody>
+          @for (attr of itemData.attributes; track attr.id) {
+            <tr>
+              <td class="attr-label">
+                {{ attr.effectiveLabel }}
+              </td>
+              <td class="attr-value">{{ attr.value }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
 
     @if (deleteState.error()) {
       <p class="page-status">

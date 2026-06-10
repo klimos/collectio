@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CollectioService } from './collectio';
 
-describe('Collectio', () => {
+describe('CollectioService', () => {
   let service: CollectioService;
 
   beforeEach(() => {

@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CollectioService } from '../../services/collectio';
 import { ItemService } from '../../services/item';
+import { CollectioTypeService } from '../../services/collectio-type';
+import { CollectioType } from '../../models/collectio-type';
 import { Item } from '../../models/item';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal';
 import { createAsyncState } from '../../shared/state/async-state';
@@ -28,41 +30,56 @@ export class EditCollectioPage implements OnInit {
   items = signal<Item[]>([]);
   collectioId = signal<number>(0);
   collectioName = signal<string>('');
+  collectioTypeId = signal<number>(0);
+  collectioTypes = signal<CollectioType[]>([]);
+  hasItems = signal(false);
   itemToDelete = signal<number | null>(null);
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private itemService: ItemService,
-    private collectioService: CollectioService
+    private collectioService: CollectioService,
+    private collectioTypeService: CollectioTypeService
   ) {}
 
   ngOnInit(): void {
     const collectioId = Number(this.route.snapshot.paramMap.get('collectioId'));
     this.collectioId.set(collectioId);
 
-    this.collectioService.getCollectioById(collectioId).subscribe({
-      next: collectioData => {
-        // Load collection metadata
-        this.collectioName.set(collectioData.name);
+    this.collectioTypeService.getCollectioTypes().subscribe({
+      next: typeData => {
+        // Load types of collections
+        this.collectioTypes.set(typeData);
 
-        // Load items only if collection exists
-        this.itemService.getItems(collectioId).subscribe(itemData => {
-          this.items.set(itemData);
-          this.pageLoadState.stop();
+        this.collectioService.getCollectioById(collectioId).subscribe({
+          next: collectioData => {
+            // Load collection metadata
+            this.collectioName.set(collectioData.name);
+            this.collectioTypeId.set(collectioData.collectioType.id);
+            this.hasItems.set(collectioData.itemCount > 0);
+
+            // Load items only if collection exists
+            this.itemService.getItems(collectioId).subscribe(itemData => {
+              this.items.set(itemData);
+              this.pageLoadState.stop();
+            });
+          },
+
+          error: error => {
+            this.pageLoadState.stop();
+
+            // Collection not found - error 404
+            if (error.status === 404) {
+              this.router.navigate(['/not-found']);
+              return;
+            }
+          }
         });
       },
 
-      error: error => {
-        this.pageLoadState.stop();
-
-        // Collection not found - error 404
-        if (error.status === 404) {
-          this.router.navigate(['/not-found']);
-          return;
-        }
-
-        // Handle other errors
+      // Handle other errors
+      error: () => {
         this.pageLoadState.fail();
       }
     });
@@ -70,7 +87,8 @@ export class EditCollectioPage implements OnInit {
 
   updateCollectio(): void {
     const payload = {
-      name: this.collectioName().trim()
+      name: this.collectioName().trim(),
+      collectioTypeId: this.collectioTypeId()
     };
 
     this.saveState.start();
