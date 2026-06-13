@@ -21,7 +21,10 @@
           Edit
         </a>
 
-        <button class="danger-button" (click)="openDeleteModal()" [disabled]="deleteState.loading()">
+        <button
+          class="danger-button"
+          (click)="openDeleteModal()"
+          [disabled]="deleteState.loading()">
           @if (deleteState.loading()) {
             Deleting...
           } @else {

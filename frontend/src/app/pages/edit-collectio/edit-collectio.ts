@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -32,7 +32,7 @@ export class EditCollectioPage implements OnInit {
   collectioName = signal<string>('');
   collectioTypeId = signal<number>(0);
   collectioTypes = signal<CollectioType[]>([]);
-  hasItems = signal(false);
+  hasItems = computed(() => this.items().length > 0);
   itemToDelete = signal<number | null>(null);
 
   constructor(
@@ -57,7 +57,6 @@ export class EditCollectioPage implements OnInit {
             // Load collection metadata
             this.collectioName.set(collectioData.name);
             this.collectioTypeId.set(collectioData.collectioType.id);
-            this.hasItems.set(collectioData.itemCount > 0);
 
             // Load items only if collection exists
             this.itemService.getItems(collectioId).subscribe(itemData => {
