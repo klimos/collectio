@@ -39,6 +39,7 @@ export class CollectioPage implements OnInit {
 
         // Load items only if collection exists
         this.itemService.getItems(collectioId).subscribe(itemData => {
+          itemData.sort((a, b) =>  a.name.localeCompare(b.name));
           this.items.set(itemData);
           this.pageLoadState.stop();
         });
