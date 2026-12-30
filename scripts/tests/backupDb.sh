@@ -1,28 +1,16 @@
 #!/usr/bin/env bash
-
-set -e
+# Archives the live database to data/bkp/ with a timestamp.
+# Safe to run while the backend is running.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
-DATA_DIR="$ROOT_DIR/data"
+source "$SCRIPT_DIR/testDbLib.sh"
 
-BACKUP_FILE="$DATA_DIR/collectio.db.bkp"
+refuse_if_test_run_active || exit 1
 
-echo "Creating database backup..."
-
-# --- Preserve existing backup ---
-if [ -f "$BACKUP_FILE" ]; then
-  TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
-  ARCHIVE_FILE="$DATA_DIR/bkp/collectio.db.bkp.$TIMESTAMP"
-
-  echo "Existing backup found"
-  echo "Archiving to: bkp/$(basename "$ARCHIVE_FILE")"
-
-  cp "$BACKUP_FILE" "$ARCHIVE_FILE"
+if create_archive_backup; then
+  echo "Backup created: $(basename "$ARCHIVE_FILE")"
+  echo "Location: $BACKUP_DIR"
+else
+  echo "BACKUP FAILED. Nothing was changed."
+  exit 1
 fi
-
-# --- Create new backup ---
-cp "$DATA_DIR/collectio.db" "$BACKUP_FILE"
-
-echo "Database backup created successfully"
-echo "Backup file: $BACKUP_FILE"

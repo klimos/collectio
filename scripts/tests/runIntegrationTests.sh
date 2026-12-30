@@ -1,30 +1,16 @@
 #!/usr/bin/env bash
 
-set +e
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+source "$SCRIPT_DIR/testDbLib.sh"
 
-# --- Create a backup of current database ---
-"$SCRIPT_DIR/backupDb.sh"
+trap cleanup_test_run EXIT
+trap 'exit 130' INT TERM
 
-# --- Setup empty database for test ---
-"$SCRIPT_DIR/restoreEmptyDb.sh"
-RESTORE_STATUS=$?
-
-# --- Stop if restore database failed ---
-if [ $RESTORE_STATUS -ne 0 ]; then
-  echo ""
-  echo "DATABASE RESTORE FAILED!"
-  echo "You can run integration tests manually with:"
-  echo "cd $ROOT_DIR/backend && ./mvnw test"
+echo "=== Preparing test database ==="
+if ! prepare_test_db; then
+  echo "DATABASE PREPARATION FAILED"
   exit 1
 fi
 
-# --- Execute Integration Tests  ---
-echo "Running integration tests..."
-cd "$ROOT_DIR/backend"
-./mvnw test
-
-# --- Restore database from backup ---
-"$SCRIPT_DIR/restoreBackupDb.sh"
+echo "=== Running integration tests ==="
+cd "$ROOT_DIR/backend" && ./mvnw test
