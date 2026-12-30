@@ -13,10 +13,10 @@ echo "Creating database backup..."
 # --- Preserve existing backup ---
 if [ -f "$BACKUP_FILE" ]; then
   TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
-  ARCHIVE_FILE="$DATA_DIR/collectio.db.bkp.$TIMESTAMP"
+  ARCHIVE_FILE="$DATA_DIR/bkp/collectio.db.bkp.$TIMESTAMP"
 
   echo "Existing backup found"
-  echo "Archiving to: $(basename "$ARCHIVE_FILE")"
+  echo "Archiving to: bkp/$(basename "$ARCHIVE_FILE")"
 
   cp "$BACKUP_FILE" "$ARCHIVE_FILE"
 fi

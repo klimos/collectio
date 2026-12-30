@@ -5,8 +5,11 @@ set +e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-# --- Restore database ---
-"$SCRIPT_DIR/restoreDb.sh"
+# --- Create a backup of current database ---
+"$SCRIPT_DIR/backupDb.sh"
+
+# --- Setup empty database for test ---
+"$SCRIPT_DIR/restoreEmptyDb.sh"
 RESTORE_STATUS=$?
 
 # --- Stop if restore database failed ---
@@ -22,3 +25,6 @@ fi
 echo "Running integration tests..."
 cd "$ROOT_DIR/backend"
 ./mvnw test
+
+# --- Restore database from backup ---
+"$SCRIPT_DIR/restoreBackupDb.sh"
