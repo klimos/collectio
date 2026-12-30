@@ -13,7 +13,7 @@ test('Verify all attributes populated on update item page', async ({ page }) => 
   await page.getByRole('link', { name: 'New Item' }).click();
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByLabel('Genre').fill('RPG');
   await page.getByLabel('Developer').fill('CD Projekt Red');
@@ -22,10 +22,10 @@ test('Verify all attributes populated on update item page', async ({ page }) => 
   await page.getByLabel('Release Year').fill('2022');
   await page.getByLabel('Release Month').fill('12');
   await page.getByLabel('Release Day').fill('14');
-  await page.getByLabel('SKU / EAN').fill('PPSA03977');
+  await page.getByLabel('SKU / EAN').fill('PPSA-03977');
   await page.getByLabel('Edition').fill('Complete Edition');
-  await page.getByLabel('Region').fill('PAL');
-  await page.getByLabel('Language on Box').fill('Polish');
+  await page.getByLabel('Region').fill('EU');
+  await page.getByLabel('Language on Box').fill('English');
   await page.getByLabel('Completeness').fill('Sealed');
   await page.getByLabel('Condition').fill('New');
   await page.getByLabel('Metacritic URL')
@@ -46,7 +46,7 @@ test('Verify all attributes populated on update item page', async ({ page }) => 
   await expect(page.locator('.form-group', { hasText: 'Name' }).locator('input'))
     .toHaveValue('The Witcher 3: Wild Hunt');
   await expect(page.locator('.form-group', { hasText: 'Description' }).locator('input'))
-    .toHaveValue('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .toHaveValue('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await expect(page.locator('.form-group', { hasText: 'Series / Franchise' }).locator('input'))
     .toHaveValue('The Witcher');
   await expect(page.locator('.form-group', { hasText: 'Genre' }).locator('input'))
@@ -64,13 +64,13 @@ test('Verify all attributes populated on update item page', async ({ page }) => 
   await expect(page.locator('.form-group', { hasText: 'Release Day' }).locator('input'))
     .toHaveValue('14');
   await expect(page.locator('.form-group', { hasText: 'SKU / EAN' }).locator('input'))
-    .toHaveValue('PPSA03977');
+    .toHaveValue('PPSA-03977');
   await expect(page.locator('.form-group', { hasText: 'Edition' }).locator('input'))
     .toHaveValue('Complete Edition');
   await expect(page.locator('.form-group', { hasText: 'Region' }).locator('input'))
-    .toHaveValue('PAL');
+    .toHaveValue('EU');
   await expect(page.locator('.form-group', { hasText: 'Language on Box' }).locator('input'))
-    .toHaveValue('Polish');
+    .toHaveValue('English');
   await expect(page.locator('.form-group', { hasText: 'Completeness' }).locator('input'))
     .toHaveValue('Sealed');
   await expect(page.locator('.form-group', { hasText: 'Condition' }).locator('input'))
@@ -114,7 +114,7 @@ test('Update item from item details', async ({ page }) => {
   // Update an item - fill in all the fields
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByLabel('Genre').fill('RPG');
   await page.getByLabel('Developer').fill('CD Projekt Red');
@@ -123,10 +123,10 @@ test('Update item from item details', async ({ page }) => {
   await page.getByLabel('Release Year').fill('2022');
   await page.getByLabel('Release Month').fill('12');
   await page.getByLabel('Release Day').fill('14');
-  await page.getByLabel('SKU / EAN').fill('PPSA03977');
+  await page.getByLabel('SKU / EAN').fill('PPSA-03977');
   await page.getByLabel('Edition').fill('Complete Edition');
-  await page.getByLabel('Region').fill('PAL');
-  await page.getByLabel('Language on Box').fill('Polish');
+  await page.getByLabel('Region').fill('EU');
+  await page.getByLabel('Language on Box').fill('English');
   await page.getByLabel('Completeness').fill('Sealed');
   await page.getByLabel('Condition').fill('New');
   await page.getByLabel('Metacritic URL')
@@ -136,8 +136,10 @@ test('Update item from item details', async ({ page }) => {
   await page.getByLabel('Completion Status').fill('Completed');
   await page.getByLabel('Notes').fill('One of the best games ever made');
   await page.getByRole('button', { name: 'Save Changes' }).click();
+  await expect(page).toHaveURL(/item\/\d+$/);
 
   // Verify that item has been updated on collection details page
+  await page.getByRole('link', { name: 'Back to collection' }).click();
   await expect(page).toHaveURL(/collectio/);
   await expect(page.getByText('Playwright Update Item Details Collection')).toBeVisible();
   await expect(page.getByText('The Witcher 3: Wild Hunt')).toBeVisible();
@@ -147,7 +149,8 @@ test('Update item from item details', async ({ page }) => {
   await page.getByRole('link', { name: 'The Witcher 3: Wild Hunt' }).click();
   await expect(page.locator('h1').getByText('The Witcher 3: Wild Hunt')).toBeVisible();
   await expect(page.getByText('Tennis for Two')).toHaveCount(0);
-  await expect(page.getByText('An open-world RPG based on the prose of Andrzej Sapkowski'))
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
     .toBeVisible();
   await expect(page.locator('tr', { hasText: 'Series / Franchise' })
     .locator('.attr-value')).toHaveText('The Witcher');
@@ -166,13 +169,13 @@ test('Update item from item details', async ({ page }) => {
   await expect(page.locator('tr', { hasText: 'Release Day' })
     .locator('.attr-value')).toHaveText('14');
   await expect(page.locator('tr', { hasText: 'SKU / EAN' })
-    .locator('.attr-value')).toHaveText('PPSA03977');
+    .locator('.attr-value')).toHaveText('PPSA-03977');
   await expect(page.locator('tr', { hasText: 'Edition' })
     .locator('.attr-value')).toHaveText('Complete Edition');
   await expect(page.locator('tr', { hasText: 'Region' })
-    .locator('.attr-value')).toHaveText('PAL');
+    .locator('.attr-value')).toHaveText('EU');
   await expect(page.locator('tr', { hasText: 'Language on Box' })
-    .locator('.attr-value')).toHaveText('Polish');
+    .locator('.attr-value')).toHaveText('English');
   await expect(page.locator('tr', { hasText: 'Completeness' })
     .locator('.attr-value')).toHaveText('Sealed');
   await expect(page.locator('tr', { hasText: 'Condition' })
@@ -203,7 +206,7 @@ test('Update item from collection item list', async ({ page }) => {
   await page.getByRole('link', { name: 'New Item' }).click();
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByLabel('Genre').fill('RPG');
   await page.getByLabel('Developer').fill('CD Projekt Red');
@@ -212,10 +215,10 @@ test('Update item from collection item list', async ({ page }) => {
   await page.getByLabel('Release Year').fill('2022');
   await page.getByLabel('Release Month').fill('12');
   await page.getByLabel('Release Day').fill('14');
-  await page.getByLabel('SKU / EAN').fill('PPSA03977');
+  await page.getByLabel('SKU / EAN').fill('PPSA-03977');
   await page.getByLabel('Edition').fill('Complete Edition');
-  await page.getByLabel('Region').fill('PAL');
-  await page.getByLabel('Language on Box').fill('Polish');
+  await page.getByLabel('Region').fill('EU');
+  await page.getByLabel('Language on Box').fill('English');
   await page.getByLabel('Completeness').fill('Sealed');
   await page.getByLabel('Condition').fill('New');
   await page.getByLabel('Metacritic URL')
@@ -256,8 +259,10 @@ test('Update item from collection item list', async ({ page }) => {
   await page.getByLabel('Completion Status').clear();
   await page.getByLabel('Notes').clear();
   await page.getByRole('button', { name: 'Save Changes' }).click();
+  await expect(page).toHaveURL(/item\/\d+$/);
 
   // Verify that item has been updated on collection details page
+  await page.getByRole('link', { name: 'Back to collection' }).click();
   await expect(page).toHaveURL(/collectio/);
   await expect(page.getByText('Playwright Update Item List Collection')).toBeVisible();
   await expect(page.getByText('Tennis for Two')).toBeVisible();
@@ -266,7 +271,8 @@ test('Update item from collection item list', async ({ page }) => {
   // Enter details of the item and verify all fields have been updated
   await page.getByRole('link', { name: 'Tennis for Two' }).click();
   await expect(page.locator('h1').getByText('Tennis for Two')).toBeVisible();
-  await expect(page.getByText('An open-world RPG based on the prose of Andrzej Sapkowski'))
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
     .toHaveCount(0);
   await expect(page.getByLabel('Series / Franchise')).toHaveCount(0);
   await expect(page.locator('tr', { hasText: 'Genre' })
@@ -323,7 +329,7 @@ test('Cancel update item from item details', async ({ page }) => {
   // Update an item, but do not confirm the change
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByRole('button', { name: 'Cancel Changes' }).click();
   await expect(page).toHaveURL(/item/);
@@ -331,7 +337,8 @@ test('Cancel update item from item details', async ({ page }) => {
   // Verify that item has not been updated on item details page
   await expect(page.locator('h1').getByText('Tennis for Two')).toBeVisible();
   await expect(page.getByText('The Witcher 3: Wild Hunt')).toHaveCount(0);
-  await expect(page.getByText('An open-world RPG based on the prose of Andrzej Sapkowski'))
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
     .toHaveCount(0);
   await expect(page.getByLabel('Series / Franchise')).toHaveCount(0);
 
@@ -373,7 +380,7 @@ test('Cancel update item from collection item list', async ({ page }) => {
   // Update an item, but do not confirm the change
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByRole('button', { name: 'Cancel Changes' }).click();
   await expect(page).toHaveURL(/collectio\/.*\/edit/);
@@ -388,7 +395,8 @@ test('Cancel update item from collection item list', async ({ page }) => {
   await page.getByRole('link', { name: 'Tennis for Two' }).click();
   await expect(page.locator('h1').getByText('Tennis for Two')).toBeVisible();
   await expect(page.getByText('The Witcher 3: Wild Hunt')).toHaveCount(0);
-  await expect(page.getByText('An open-world RPG based on the prose of Andrzej Sapkowski'))
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
     .toHaveCount(0);
   await expect(page.getByLabel('Series / Franchise')).toHaveCount(0);
 

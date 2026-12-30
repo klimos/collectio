@@ -105,7 +105,7 @@ export class EditItemPage implements OnInit {
 
     this.itemService.updateItem(this.itemId(), payload).subscribe({
       next: () => {
-        this.router.navigate(['/collectio', this.collectioId()]);
+        this.router.navigate(['/item', this.itemId()]);
       },
 
       error: () => {

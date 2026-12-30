@@ -204,7 +204,7 @@ test('Add item - all attributes', async ({ page }) => {
   // Add a new item with all fields
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
-    .fill('An open-world RPG based on the prose of Andrzej Sapkowski');
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
   await page.getByLabel('Series / Franchise').fill('The Witcher');
   await page.getByLabel('Genre').fill('RPG');
   await page.getByLabel('Developer').fill('CD Projekt Red');
@@ -213,10 +213,10 @@ test('Add item - all attributes', async ({ page }) => {
   await page.getByLabel('Release Year').fill('2022');
   await page.getByLabel('Release Month').fill('12');
   await page.getByLabel('Release Day').fill('14');
-  await page.getByLabel('SKU / EAN').fill('PPSA03977');
+  await page.getByLabel('SKU / EAN').fill('PPSA-03977');
   await page.getByLabel('Edition').fill('Complete Edition');
-  await page.getByLabel('Region').fill('PAL');
-  await page.getByLabel('Language on Box').fill('Polish');
+  await page.getByLabel('Region').fill('EU');
+  await page.getByLabel('Language on Box').fill('English');
   await page.getByLabel('Completeness').fill('Sealed');
   await page.getByLabel('Condition').fill('New');
   await page.getByLabel('Metacritic URL')
@@ -236,7 +236,8 @@ test('Add item - all attributes', async ({ page }) => {
   // Verify attributes of the created item
   await expect(page.locator('h1').getByText('The Witcher 3: Wild Hunt'))
     .toBeVisible();
-  await expect(page.getByText('An open-world RPG based on the prose of Andrzej Sapkowski'))
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
     .toBeVisible();
   await expect(page.locator('tr', { hasText: 'Series / Franchise' })
     .locator('.attr-value')).toHaveText('The Witcher');
@@ -255,13 +256,13 @@ test('Add item - all attributes', async ({ page }) => {
   await expect(page.locator('tr', { hasText: 'Release Day' })
     .locator('.attr-value')).toHaveText('14');
   await expect(page.locator('tr', { hasText: 'SKU / EAN' })
-    .locator('.attr-value')).toHaveText('PPSA03977');
+    .locator('.attr-value')).toHaveText('PPSA-03977');
   await expect(page.locator('tr', { hasText: 'Edition' })
     .locator('.attr-value')).toHaveText('Complete Edition');
   await expect(page.locator('tr', { hasText: 'Region' })
-    .locator('.attr-value')).toHaveText('PAL');
+    .locator('.attr-value')).toHaveText('EU');
   await expect(page.locator('tr', { hasText: 'Language on Box' })
-    .locator('.attr-value')).toHaveText('Polish');
+    .locator('.attr-value')).toHaveText('English');
   await expect(page.locator('tr', { hasText: 'Completeness' })
     .locator('.attr-value')).toHaveText('Sealed');
   await expect(page.locator('tr', { hasText: 'Condition' })
