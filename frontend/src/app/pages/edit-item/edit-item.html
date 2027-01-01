@@ -16,6 +16,10 @@
     <h1>Edit Item</h1>
 
     <div class="page-actions">
+      <button class="danger-secondary-button" (click)="cancelChanges()">
+        Cancel
+      </button>
+
       <button class="danger-button" (click)="openDeleteModal()" [disabled]="deleteState.loading()">
         @if (deleteState.loading()) {
           Deleting...

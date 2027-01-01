@@ -16,6 +16,10 @@
     <h1>Edit Collection</h1>
 
     <div class="page-actions">
+      <button class="danger-secondary-button" (click)="cancelChanges()">
+        Cancel
+      </button>
+
       <button
         class="danger-button"
         (click)="openDeleteCollectioModal()"
@@ -106,13 +110,13 @@
   }
 
   <div class="form-actions">
-  <button class="action-button" (click)="updateCollectio()" [disabled]="saveState.loading()">
-    @if (saveState.loading()) {
-      Saving...
-    } @else {
-      Save Changes
-    }
-  </button>
+    <button class="action-button" (click)="updateCollectio()" [disabled]="saveState.loading()">
+      @if (saveState.loading()) {
+        Saving...
+      } @else {
+        Save Changes
+      }
+    </button>
 
     <button class="danger-secondary-button" (click)="cancelChanges()">
       Cancel Changes

@@ -118,8 +118,22 @@ test('Cancel update collection', async ({ page }) => {
   await page.getByRole('link', { name: 'Edit' }).click();
   await page.getByLabel('Name').fill('Playwright New Collection');
 
-  // But do not confirm the update
-  await page.getByRole('button', { name: 'Cancel Changes' }).click();
+  // But do not confirm the update - Cancel button
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+
+  // Verify that collection has not been updated
+  await expect(page).toHaveURL(/collectio/);
+  await expect(page.getByText('Playwright Cancel Update Collection')).toBeVisible();
+  await expect(page.getByText('Playwright New Collection')).toHaveCount(0);
+
+  // Update the collection again
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.getByLabel('Name').fill('Playwright New Collection');
+
+  // But do not confirm the update - Cancel Changes button
+  await expect(page.getByLabel('Type')).toBeEnabled();
+  await page.getByRole('button', { name: 'Cancel Changes'}).click();
+  await expect(page).toHaveURL(/collectio/);
 
   // Verify that collection has not been updated
   await expect(page).toHaveURL(/collectio/);

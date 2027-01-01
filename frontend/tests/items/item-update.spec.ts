@@ -326,7 +326,25 @@ test('Cancel update item from item details', async ({ page }) => {
   await page.getByRole('link', { name: 'Edit' }).click();
   await expect(page).toHaveURL(/item\/.*\/edit/);
 
-  // Update an item, but do not confirm the change
+  // Update an item, but do not confirm the change - Cancel button
+  await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
+  await page.getByLabel('Description')
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
+  await page.getByLabel('Series / Franchise').fill('The Witcher');
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(page).toHaveURL(/item/);
+
+  // Verify that item has not been updated on item details page and open it for edit again
+  await expect(page.locator('h1').getByText('Tennis for Two')).toBeVisible();
+  await expect(page.getByText('The Witcher 3: Wild Hunt')).toHaveCount(0);
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
+    .toHaveCount(0);
+  await expect(page.getByLabel('Series / Franchise')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await expect(page).toHaveURL(/item\/.*\/edit/);
+
+  // Update an item, but do not confirm the change - Cancel Changes button
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
     .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
@@ -377,7 +395,38 @@ test('Cancel update item from collection item list', async ({ page }) => {
   }).locator('a.item-action-link').click();
   await expect(page).toHaveURL(/item\/.*\/edit/);
 
-  // Update an item, but do not confirm the change
+  // Update an item, but do not confirm the change - Cancel button
+  await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
+  await page.getByLabel('Description')
+    .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
+  await page.getByLabel('Series / Franchise').fill('The Witcher');
+  await page.getByRole('button', { name: 'Cancel Changes' }).click();
+  await expect(page).toHaveURL(/collectio\/.*\/edit/);
+
+  // Verify item has not been updated on collection details page
+  await expect(page.getByLabel('Name'))
+    .toHaveValue('Playwright Cancel Update Item List Collection');
+  await expect(page.getByText('Tennis for Two')).toBeVisible();
+  await expect(page.getByText('The Witcher 3: Wild Hunt')).toHaveCount(0);
+
+  // Verify that item has not been updated on item details page
+  await page.getByRole('link', { name: 'Tennis for Two' }).click();
+  await expect(page.locator('h1').getByText('Tennis for Two')).toBeVisible();
+  await expect(page.getByText('The Witcher 3: Wild Hunt')).toHaveCount(0);
+  await expect(page
+    .getByText('An open-world RPG based on the prose of Polish author Andrzej Sapkowski'))
+    .toHaveCount(0);
+  await expect(page.getByLabel('Series / Franchise')).toHaveCount(0);
+
+  // Go back to collection details and open the item for edit again
+  await page.getByRole('link', { name: 'Back to collection' }).click();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.locator('li.item-row', {
+    has: page.getByText('Tennis for Two')
+  }).locator('a.item-action-link').click();
+  await expect(page).toHaveURL(/item\/.*\/edit/);
+
+  // Update an item, but do not confirm the change - Cancel Changes button
   await page.getByLabel('Name').fill('The Witcher 3: Wild Hunt');
   await page.getByLabel('Description')
     .fill('An open-world RPG based on the prose of Polish author Andrzej Sapkowski');
